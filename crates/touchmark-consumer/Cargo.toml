@@ -1,0 +1,14 @@
+[package]
+name = "touchmark-consumer"
+description = "A stand-in for a product that depends on touchmark. Its tests use the library crates alone, to prove that they are enough."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+touchmark = { path = "../touchmark" }
+touchmark-aws-lc = { path = "../touchmark-aws-lc" }
+serde_json.workspace = true

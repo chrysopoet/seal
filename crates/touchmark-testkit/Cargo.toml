@@ -1,0 +1,11 @@
+[package]
+name = "touchmark-testkit"
+description = "Test support for touchmark: fixed seeds, a fake key that fails on demand, and the contract every Signer and Verifier passes."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+touchmark = { path = "../touchmark" }
+serde_json.workspace = true
