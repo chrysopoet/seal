@@ -1,0 +1,22 @@
+# touchmark-aws-lc
+
+touchmark's `Signer` and `Verifier` on `aws-lc-rs` ([ADR 0002](../../docs/adr/0002-the-hybrid-signature-moves-in.md)): Ed25519, and ML-DSA-65 (FIPS 204).
+
+Depends on [`touchmark`](../touchmark/README.md) and `aws-lc-rs` 1.19, without default features, with `aws-lc-sys` and `prebuilt-nasm`. `aws-lc-sys` builds C with `cmake`.
+
+## Interface
+
+| Item | Is |
+|---|---|
+| `HybridKey::generate()` | A new key, from 64 bytes of seeds drawn from the system's random source, and the `Seeds` for the caller to keep |
+| `HybridKey::from_seeds(&[u8; 64])` | The key made from the Ed25519 seed, then the ML-DSA-65 seed. The same seeds make the same key |
+| `HybridKey` | A `Signer`. Its `Debug` shows the public key only |
+| `Seeds` | `as_bytes()`. Its `Debug` shows nothing |
+| `AwsLc` | The `Verifier`. A key or signature of the wrong length is `false` |
+| `KeyError` | `RandomSource`, `SeedRefused(Part)` |
+
+This crate keeps no key and writes nothing: the caller keeps the seeds where it keeps secrets.
+
+## Tests
+
+`tests/aws_lc.rs` runs the contract of [`touchmark-testkit`](../touchmark-testkit/README.md) on keys from fixed seeds and on generated keys. It checks that RFC 8032's first seed gives its known Ed25519 key, that the same seeds make the same key, and that neither the key nor the seeds print a seed. 300 generated changes of a signature object never verify, or panic, with the real verifier.

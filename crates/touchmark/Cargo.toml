@@ -1,0 +1,14 @@
+[package]
+name = "touchmark"
+description = "Signed records: canonical JSON, and a signature with Ed25519 and ML-DSA-65 together, behind ports."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+
+[dev-dependencies]
+touchmark-aws-lc = { path = "../touchmark-aws-lc" }
+touchmark-testkit = { path = "../touchmark-testkit" }
