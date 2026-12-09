@@ -2,12 +2,14 @@
 number: 0001
 title: "touchmark: signed records, a hash chain closed by a hybrid signature, as a library product"
 type: decision
-status: Proposed
+status: Approved
 date: 2026-12-09
 amends: []
 needs: []
 ---
 # ADR 0001: touchmark: signed records, a hash chain closed by a hybrid signature, as a library product
+
+Approved by the owner on 2026-12-09.
 
 ## Context
 

@@ -2,7 +2,7 @@
 
 Signed records. A library that appends events to a hash chain, seals it with Ed25519 and ML-DSA-65 together, and checks a record and its chain offline.
 
-Part of the [chrysopoet](https://github.com/chrysopoet) family. Stage: not started.
+Part of the [chrysopoet](https://github.com/chrysopoet) family. Stage: incubating.
 
 ## Decisions
 
