@@ -1,12 +1,48 @@
 # touchmark
 
-Signed records. A library that appends events to a hash chain, seals it with Ed25519 and ML-DSA-65 together, and checks a record and its chain offline.
+touchmark signs a JSON record with Ed25519 and ML-DSA-65 together, and checks the signature later, offline, with no service. It is a library for Rust programs.
 
-Part of the [chrysopoet](https://github.com/chrysopoet) family. Stage: incubating. Built so far: canonical JSON and the hybrid signature ([ADR 0002](docs/adr/0002-the-hybrid-signature-moves-in.md)); the chain is next.
+Part of the [chrysopoet](https://github.com/chrysopoet) family. Stage: incubating (the interface may still change). Built so far: canonical JSON and the hybrid signature. The hash chain is not built yet.
 
-## Golden path
+## Why touchmark
 
-Sign a record, and check it:
+- **A signature holds only when both algorithms verify.** Ed25519 and ML-DSA-65 sign the same bytes, and a check fails if either part fails.
+- **A changed record or domain line makes the check fail.** The signed bytes are the caller's domain line and the record in canonical JSON.
+- **A failed check says which check failed.** The error names the part or the length that was wrong, so a caller can act on it.
+- **It keeps no key and writes nothing.** The caller keeps the seeds and stores the records.
+- **It is a library alone.** Any Rust program uses it directly; no command is involved.
+
+### How it works
+
+Each signature is made over the same bytes: a domain line the caller chooses, then the record in canonical JSON. The rule that joins the two algorithms lives in the [core](crates/touchmark/README.md), behind one port per algorithm. Checking a signature tests the algorithm name, the lengths of the key and the value, the canonical form, then each part, so a change anywhere fails the check.
+
+Keys are made by an adapter of those ports, built on the AWS-LC cryptography library ([adapter](crates/touchmark-aws-lc/README.md)). Another library or algorithm is another adapter, and the core does not change.
+
+## Quick start
+
+### Install
+
+You need:
+
+- Rust 1.89 or newer.
+- `cmake`, because the adapter builds the `aws-lc` C library.
+
+Get the product and use it from your program's `Cargo.toml`, with the clone as a path dependency:
+
+```sh
+git clone https://github.com/chrysopoet/touchmark
+```
+
+```toml
+[dependencies]
+touchmark = { path = "../touchmark/crates/touchmark" }
+touchmark-aws-lc = { path = "../touchmark/crates/touchmark-aws-lc" }
+serde_json = "1"
+```
+
+### Use
+
+A small program that makes a key, signs a record, checks it, and refuses a changed record. Put this in `src/main.rs`:
 
 ```rust
 use serde_json::json;
@@ -23,27 +59,17 @@ let signer = touchmark::verify(&AwsLc, DOMAIN, &record, &signature)?;
 assert_eq!(signer, touchmark::encode_public_key(&key));
 ```
 
-It is the core crate's doc test, so `cargo test` runs it.
+Then run `cargo run`:
 
-## Parts
-
-| Crate | Is |
-|---|---|
-| [`touchmark`](crates/touchmark/README.md) | The core: canonical JSON, the hybrid rule, the `Signer` and `Verifier` ports |
-| [`touchmark-aws-lc`](crates/touchmark-aws-lc/README.md) | The ports on `aws-lc-rs`, and keys made from seeds |
-| [`touchmark-testkit`](crates/touchmark-testkit/README.md) | Fixed seeds, a fake key that fails on demand, the contract |
-| [`touchmark-consumer`](crates/touchmark-consumer/README.md) | Tests that use the library crates as another product would |
-
-## Decisions
-
-The design is recorded in [`docs/adr/`](docs/adr/). Start with [ADR 0001](docs/adr/0001-touchmark-product.md).
-
-## Build and test
-
-```sh
-cargo fmt --all -- --check
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
+```text
+signature verifies: signer key of 3968 hex characters
+changed record refused: the Ed25519 signature does not match
 ```
 
-`aws-lc-sys` builds C, with `cmake`.
+## Explore further
+
+- **The API:** `cargo doc --workspace --no-deps --open` in the clone builds the reference from the code. The core's page starts with what touchmark is for and how to start.
+- **Decisions:** the design is in [`docs/adr/`](docs/adr/), starting with [ADR 0001](docs/adr/0001-touchmark-product.md).
+- **Crates:** each crate in [`crates/`](crates/) has its own README, starting with [`touchmark`](crates/touchmark/README.md).
+
+## License

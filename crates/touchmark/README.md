@@ -20,7 +20,7 @@ Depends on `serde_json` alone: no cryptography and no native code. It must not d
 | `Error` | `NotCanonical { number }`, `Malformed { field }`, `Invalid(Invalid)`, `Signing(Part)` |
 | `Invalid` | `Algorithm`, `PublicKeyLength`, `SignatureLength`, `Ed25519`, `MlDsa65` |
 
-`verify` checks, in order: the algorithm, the key's length, the value's length, the canonical form, the Ed25519 part, the ML-DSA-65 part. The example is the golden path in the [main README](../../README.md).
+`verify` checks, in order: the algorithm, the key's length, the value's length, the canonical form, the Ed25519 part, the ML-DSA-65 part. The example is the Rust example in the [main README](../../README.md).
 
 ## Tests
 
