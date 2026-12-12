@@ -1,13 +1,13 @@
 ---
 number: 0002
-title: "Step 1: canonical JSON and the hybrid Ed25519 and ML-DSA-65 signature move in unchanged"
+title: "Step 1: canonical JSON and hybrid signature"
 type: piece
 status: Approved
 date: 2026-12-09
 amends: []
 needs: [0001]
 ---
-# ADR 0002: Step 1: canonical JSON and the hybrid Ed25519 and ML-DSA-65 signature move in unchanged
+# ADR 0002: Step 1: canonical JSON and hybrid signature
 
 Approved by the owner on 2026-12-09.
 
@@ -120,7 +120,3 @@ The owner chose three points on 2026-12-09: canonical JSON on `serde_json` in th
 - **A JSON type of touchmark's own, with no dependency.** Every caller would convert, and the moved code would change. Rejected by the owner.
 - **Callers draw their own seeds.** Every caller would have to get randomness right. Rejected by the owner.
 - **RFC 10073's composite form now.** It changes the bytes, so the pinned tests could not show an unchanged move. It is step 3's decision.
-
-## Open questions
-
-None for this step. RFC 10073 is step 3's.

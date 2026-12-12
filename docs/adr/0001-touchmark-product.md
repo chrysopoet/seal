@@ -1,13 +1,13 @@
 ---
 number: 0001
-title: "touchmark: signed records, a hash chain closed by a hybrid signature, as a library product"
+title: "touchmark: hash-chained signed records as a library"
 type: decision
 status: Approved
 date: 2026-12-09
 amends: []
 needs: []
 ---
-# ADR 0001: touchmark: signed records, a hash chain closed by a hybrid signature, as a library product
+# ADR 0001: touchmark: hash-chained signed records as a library
 
 Approved by the owner on 2026-12-09.
 
@@ -123,8 +123,3 @@ Another product depends on touchmark through a path dependency while they are de
 - **Adopt Sigstore.** A strong public log, but a service, and no hybrid or ML-DSA-65 signature yet. Rejected.
 - **DSSE with two signatures.** A known envelope, but no chain, and two signatures that a check could accept one at a time. Rejected; measured in the comparison.
 - **A command alongside the library.** No person needs one yet; each caller's command checks its own records. Not adopted, until one does.
-
-## Open questions
-
-- **Whether the seal takes RFC 10073's composite form** (step 3). The owner decides after it is read.
-- **Whether a command to check a record is worth adding.** The owner decides when someone needs it.
