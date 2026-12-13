@@ -9,7 +9,7 @@ use std::path::PathBuf;
 /// The touchmark crates each crate may depend on in its normal `[dependencies]` sections.
 fn allowed(crate_name: &str) -> &'static [&'static str] {
     match crate_name {
-        // ADR s3pq: the core depends on serde_json alone.
+        // ADR h7vc: the core depends on serde_json alone.
         "touchmark" => &[],
         "touchmark-aws-lc" => &["touchmark"],
         "touchmark-testkit" => &["touchmark"],
