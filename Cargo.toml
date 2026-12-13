@@ -15,5 +15,5 @@ publish = false
 
 [workspace.dependencies]
 serde_json = "1"
-# Ed25519 and ML-DSA-65 (FIPS 204), and the system's random source (organisation ADR 0002).
+# Ed25519 and ML-DSA-65 (FIPS 204), and the system's random source (organisation ADR gmyg).
 aws-lc-rs = { version = "1.19", default-features = false, features = ["aws-lc-sys", "prebuilt-nasm"] }
