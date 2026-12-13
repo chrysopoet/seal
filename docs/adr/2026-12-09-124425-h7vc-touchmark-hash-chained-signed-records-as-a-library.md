@@ -1,11 +1,3 @@
-+++
-id = "h7vc"
-title = "touchmark: hash-chained signed records as a library"
-date = 2026-12-09
-needs = []
-amends = []
-supersedes = []
-+++
 # ADR h7vc: touchmark: hash-chained signed records as a library
 
 Approved by the owner on 2026-12-09, as ADR 0001 under the earlier numbering. Its approval is recorded again in the new layout by the owner's command.

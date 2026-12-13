@@ -1,18 +1,10 @@
-+++
-id = "s3pq"
-title = "Step 1: canonical JSON and hybrid signature"
-date = 2026-12-09
-needs = ["h7vc"]
-amends = []
-supersedes = []
-+++
 # ADR s3pq: Step 1: canonical JSON and hybrid signature
 
 Approved by the owner on 2026-12-09, as ADR 0002 under the earlier numbering. Its approval is recorded again in the new layout by the owner's command.
 
 ## Context
 
-[ADR h7vc](../1-product/h7vc-touchmark-hash-chained-signed-records-as-a-library.md) makes the move its first step. Another product's canonical JSON, hybrid signature and check move here unchanged, with their pinned tests. That product then switches to touchmark and deletes its own copy, in one change across both repositories.
+[ADR h7vc](2026-12-09-124425-h7vc-touchmark-hash-chained-signed-records-as-a-library.md) makes the move its first step. Another product's canonical JSON, hybrid signature and check move here unchanged, with their pinned tests. That product then switches to touchmark and deletes its own copy, in one change across both repositories.
 
 What moves, read from that product's code on 2026-12-09:
 

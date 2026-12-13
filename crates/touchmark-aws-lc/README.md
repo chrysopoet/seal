@@ -1,6 +1,6 @@
 # touchmark-aws-lc
 
-touchmark's `Signer` and `Verifier` on `aws-lc-rs` ([ADR s3pq](../../docs/adr/2-design/s3pq-step-1-canonical-json-and-hybrid-signature.md)): Ed25519, and ML-DSA-65 (FIPS 204).
+touchmark's `Signer` and `Verifier` on `aws-lc-rs` ([ADR s3pq](../../docs/adr/2026-12-09-141843-s3pq-step-1-canonical-json-and-hybrid-signature.md)): Ed25519, and ML-DSA-65 (FIPS 204).
 
 Depends on [`touchmark`](../touchmark/README.md) and `aws-lc-rs` 1.19, without default features, with `aws-lc-sys` and `prebuilt-nasm`. `aws-lc-sys` builds C with `cmake`.
 

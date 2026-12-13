@@ -2,7 +2,7 @@
 
 [[question]]
 id = "Q1"
-concerns = "h7vc"
+adr = "h7vc"
 state = "open"
 text = '''
 **Whether the seal takes RFC 10073's composite form** (step 3). The owner decides after it is read. (From ADR h7vc.)
@@ -10,7 +10,7 @@ text = '''
 
 [[question]]
 id = "Q2"
-concerns = "h7vc"
+adr = "h7vc"
 state = "open"
 text = '''
 **Whether a command to check a record is worth adding.** The owner decides when someone needs it. (From ADR h7vc.)
