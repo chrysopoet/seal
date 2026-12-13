@@ -2,7 +2,7 @@
 
 ## Context
 
-A **signed record** proves afterwards what a program was allowed to do and did: a list of events, each holding the hash of the one before, closed by a signature over the last. A changed, removed or reordered event breaks the chain; a changed seal breaks the signature. Organisation ADR 0002 requires a hybrid signature during the move to post-quantum cryptography: Ed25519 and ML-DSA-65 together, both checked.
+A **signed record** proves afterwards what a program was allowed to do and did: a list of events, each holding the hash of the one before, closed by a signature over the last. A changed, removed or reordered event breaks the chain; a changed seal breaks the signature. Organisation ADR gmyg requires a hybrid signature during the move to post-quantum cryptography: Ed25519 and ML-DSA-65 together, both checked.
 
 Today ampoule signs its receipts this way (ampoule ADRs 0016 and 0044): canonical bytes of a JSON document, a domain prefix, an Ed25519 and an ML-DSA-65 signature on `aws-lc-rs`, and a check that needs both. It signs one document at the end, with no chain of the events inside it. It is the only product that signs records.
 
@@ -50,12 +50,12 @@ Read on 2026-12-09 from each project's documentation and issues, not run here; i
 
 ### Crates
 
-Named under organisation ADR 0001, each created when its piece starts. No command crate.
+Named under organisation ADR kftc, each created when its piece starts. No command crate.
 
 | Crate | Is |
 |---|---|
 | `touchmark` | The core: the chain, the record format, canonical JSON, the `Signer` and `Verifier` ports, the errors. Depends on nothing |
-| `touchmark-aws-lc` | The adapter of `Signer` and `Verifier` on `aws-lc-rs`: Ed25519 and ML-DSA-65, as organisation ADR 0002 requires |
+| `touchmark-aws-lc` | The adapter of `Signer` and `Verifier` on `aws-lc-rs`: Ed25519 and ML-DSA-65, as organisation ADR gmyg requires |
 | `touchmark-testkit` | A fake signer that fails on demand, fixed test keys, and the contract every `Signer` and `Verifier` passes |
 | `touchmark-consumer` | No code: tests that use only the library crates, as another product would |
 
@@ -111,7 +111,7 @@ Another product depends on touchmark through a path dependency while they are de
 ## Consequences
 
 **Positive**
-- Any product signs records the same way, with the signature organisation ADR 0002 requires, without taking a sandbox.
+- Any product signs records the same way, with the signature organisation ADR gmyg requires, without taking a sandbox.
 - A sandbox's boundary log becomes a chain checked event by event.
 - The cryptography sits in one small crate, easy to review and to change when the standards move.
 
