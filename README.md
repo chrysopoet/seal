@@ -69,7 +69,7 @@ changed record refused: the Ed25519 signature does not match
 ## Explore further
 
 - **The API:** `cargo doc --workspace --no-deps --open` in the clone builds the reference from the code. The core's page starts with what touchmark is for and how to start.
-- **Decisions:** the design is in [`docs/adr/`](docs/adr/), starting with [ADR h7vc](docs/adr/1-product/h7vc-touchmark-hash-chained-signed-records-as-a-library.md).
+- **Decisions:** the design is in [`docs/adr/`](docs/adr/), starting with [ADR h7vc](docs/adr/2026-12-09-124425-h7vc-touchmark-hash-chained-signed-records-as-a-library.md).
 - **Crates:** each crate in [`crates/`](crates/) has its own README, starting with [`touchmark`](crates/touchmark/README.md).
 
 ## License

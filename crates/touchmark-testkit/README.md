@@ -1,6 +1,6 @@
 # touchmark-testkit
 
-Test support for touchmark ([ADR s3pq](../../docs/adr/2-design/s3pq-step-1-canonical-json-and-hybrid-signature.md)). For tests only.
+Test support for touchmark ([ADR h7vc](../../docs/adr/2026-12-09-124425-h7vc-touchmark-hash-chained-signed-records-as-a-library.md)). For tests only.
 
 Depends on [`touchmark`](../touchmark/README.md) and `serde_json`.
 
