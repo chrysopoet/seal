@@ -1,6 +1,6 @@
 # touchmark
 
-The core: canonical JSON, the bytes a signature is over, and the hybrid rule of Ed25519 and ML-DSA-65 together, behind two ports ([ADR 0002](../../docs/adr/0002-the-hybrid-signature-moves-in.md)).
+The core: canonical JSON, the bytes a signature is over, and the hybrid rule of Ed25519 and ML-DSA-65 together, behind two ports ([ADR s3pq](../../docs/adr/2-design/s3pq-step-1-canonical-json-and-hybrid-signature.md)).
 
 Depends on `serde_json` alone: no cryptography and no native code. It must not depend on an adapter.
 
