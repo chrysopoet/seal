@@ -1,6 +1,6 @@
 # touchmark-testkit
 
-Test support for touchmark ([ADR 0002](../../docs/adr/0002-the-hybrid-signature-moves-in.md)). For tests only.
+Test support for touchmark ([ADR s3pq](../../docs/adr/2-design/s3pq-step-1-canonical-json-and-hybrid-signature.md)). For tests only.
 
 Depends on [`touchmark`](../touchmark/README.md) and `serde_json`.
 
