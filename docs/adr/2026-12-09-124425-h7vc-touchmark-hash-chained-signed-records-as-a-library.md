@@ -56,9 +56,9 @@ Named under organisation ADR kftc. No command crate.
 
 | Crate | Is |
 |---|---|
-| `touchmark` | The core: the chain, the record format, canonical JSON, the `Signer` and `Verifier` ports, the errors. Depends on nothing |
-| `touchmark-aws-lc` | The adapter of `Signer` and `Verifier` on `aws-lc-rs`: Ed25519 and ML-DSA-65, as organisation ADR gmyg requires |
-| `touchmark-testkit` | A fake signer that fails on demand, fixed test keys, and the contract every `Signer` and `Verifier` passes |
+| `touchmark` | The core: the chain, the record format, canonical JSON, the `Signer`, `Verifier` and `Digest` ports, the errors. Depends on no crate but `serde_json` |
+| `touchmark-aws-lc` | The adapter of `Signer`, `Verifier` and `Digest` on `aws-lc-rs`: Ed25519 and ML-DSA-65, as organisation ADR gmyg requires, and SHA-512 |
+| `touchmark-testkit` | A fake signer that fails on demand, a fake digest, fixed test keys, and the contracts every `Signer`, `Verifier` and `Digest` passes |
 | `touchmark-consumer` | No code: tests that use only the library crates, as another product would |
 
 ### The chain
@@ -135,6 +135,6 @@ Another product depends on touchmark through a path dependency while they are de
 - **A command alongside the library.** No person needs one; each caller's command checks its own records. Not adopted (question Q2, answered): the architecture principle adds a command when a person or a script needs one, not ahead of that need.
 - **SHA-256 links.** Half the size, but category 2 collision resistance under a category 3 signature. Rejected.
 - **Only the head stored, no link per event.** A third of the size, but a check could only say that the record differs, not where. Rejected.
-- **The seal over every link, or over the whole record.** Signing grows with the record and still says nothing about where it differs. Rejected.
+- **The seal over every link, or over the whole record.** The signed bytes grow with the record, and the seal still says nothing about where it differs. Rejected.
 - **The chain's errors as new cases of `Error`.** One type fewer, but every caller that decides on each case of `Error` would no longer compile, and a check's outcomes are not a signature's. Rejected.
 - **Coverage-guided fuzzing (`cargo-fuzz`).** Finds deeper paths, but needs a nightly toolchain and a tool the project does not have. Not now; the deterministic fuzz tests run in every `cargo test`.
