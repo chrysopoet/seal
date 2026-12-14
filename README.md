@@ -2,7 +2,9 @@
 
 touchmark signs a JSON record with Ed25519 and ML-DSA-65 together, and checks the signature later, offline, with no service. It is a library for Rust programs.
 
-Part of the [chrysopoet](https://github.com/chrysopoet) family. Stage: incubating (the interface may still change). Built so far: canonical JSON and the hybrid signature. The hash chain is not built yet.
+Part of the [chrysopoet](https://github.com/chrysopoet) family, and its interface may still change. Built so far: canonical JSON and the hybrid signature. The hash chain is not built yet.
+
+Stage: incubating.
 
 ## Why touchmark
 
