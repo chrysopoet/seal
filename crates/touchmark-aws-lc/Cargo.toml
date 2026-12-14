@@ -1,6 +1,6 @@
 [package]
 name = "touchmark-aws-lc"
-description = "touchmark's Signer and Verifier on aws-lc-rs: Ed25519 and ML-DSA-65 (FIPS 204), with keys made from the system's random source."
+description = "touchmark's Signer, Verifier and Digest on aws-lc-rs: Ed25519, ML-DSA-65 (FIPS 204) and SHA-512, with keys made from the system's random source."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

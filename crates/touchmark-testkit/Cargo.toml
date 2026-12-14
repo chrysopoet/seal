@@ -1,6 +1,6 @@
 [package]
 name = "touchmark-testkit"
-description = "Test support for touchmark: fixed seeds, a fake key that fails on demand, and the contract every Signer and Verifier passes."
+description = "Test support for touchmark: fixed seeds, a fake key that fails on demand, a fake digest, the contracts every Signer, Verifier and Digest passes, and generated changes of records."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

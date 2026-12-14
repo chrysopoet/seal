@@ -1,6 +1,6 @@
 [package]
 name = "touchmark"
-description = "Signed records: canonical JSON, and a signature with Ed25519 and ML-DSA-65 together, behind ports."
+description = "Signed records: a hash chain of events sealed with Ed25519 and ML-DSA-65 together, canonical JSON, and the check that finds a changed event by its index, behind ports."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

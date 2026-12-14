@@ -1,4 +1,5 @@
-//! touchmark's [`Signer`] and [`Verifier`] on `aws-lc-rs`: Ed25519, and ML-DSA-65 (FIPS 204).
+//! touchmark's [`Signer`], [`Verifier`] and [`Digest`] on `aws-lc-rs`: Ed25519, ML-DSA-65
+//! (FIPS 204), and SHA-512 for the links of a chain.
 //!
 //! A [`HybridKey`] is made from two 32-byte seeds, Ed25519's then ML-DSA-65's. [`HybridKey::generate`]
 //! draws them from the system's random source and gives them back, for the caller to keep where it
@@ -12,7 +13,7 @@ use std::fmt;
 use aws_lc_rs::signature::{
     Ed25519KeyPair, KeyPair, PqdsaKeyPair, UnparsedPublicKey, ED25519, ML_DSA_65, ML_DSA_65_SIGNING,
 };
-use touchmark::{Part, Signer, SigningFailed, Verifier};
+use touchmark::{Digest, Part, Signer, SigningFailed, Verifier, DIGEST_BYTES};
 
 /// The length of one seed, in bytes: Ed25519's, and ML-DSA-65's.
 const SEED_BYTES: usize = 32;
@@ -117,7 +118,7 @@ impl Signer for HybridKey {
     }
 }
 
-/// The verifier of Ed25519 and ML-DSA-65 signatures.
+/// The verifier of Ed25519 and ML-DSA-65 signatures, and the SHA-512 digest of a chain's links.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct AwsLc;
 
@@ -135,5 +136,14 @@ impl Verifier for AwsLc {
                 .verify(bytes, signature)
                 .is_ok(),
         }
+    }
+}
+
+impl Digest for AwsLc {
+    fn digest(&self, bytes: &[u8]) -> [u8; DIGEST_BYTES] {
+        let digest = aws_lc_rs::digest::digest(&aws_lc_rs::digest::SHA512, bytes);
+        let mut out = [0; DIGEST_BYTES];
+        out.copy_from_slice(digest.as_ref());
+        out
     }
 }

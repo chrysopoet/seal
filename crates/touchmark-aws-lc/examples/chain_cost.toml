@@ -1,0 +1,38 @@
+# The cost of a chain on the real parts, recorded with ledgerbook. Run from the product root:
+#   ledgerbook spec run crates/touchmark-aws-lc/examples/chain_cost.toml
+spec = 1
+measurement = "touchmark-chain-cost"
+setup = ["cargo", "build", "--release", "-p", "touchmark-aws-lc", "--example", "chain_cost"]
+command = ["target/release/examples/chain_cost", "{events}"]
+group = "events-{events}"
+warmup = 1
+repeat = 10
+order = "interleaved"
+timeout = "2m"
+
+[grid]
+events = [1000, 100000]
+
+[[observe]]
+name = "append_seal_ms"
+pointer = "/append_seal_ms"
+unit = "ms"
+better = "lower"
+
+[[observe]]
+name = "check_ms"
+pointer = "/check_ms"
+unit = "ms"
+better = "lower"
+
+[[observe]]
+name = "record_bytes"
+pointer = "/record_bytes"
+unit = "bytes"
+better = "lower"
+
+[[observe]]
+name = "bytes_per_event"
+pointer = "/bytes_per_event"
+unit = "bytes"
+better = "lower"
