@@ -26,7 +26,7 @@ horizon = "next"
 title = "The chain: append, seal, and check with the index of a broken link"
 adr = ["h7vc"]
 design = '''
-`Chain` appends events and seals the chain with a key, giving a record; `check` finds a broken link at its index, a bad seal or a missing part. Done when property tests show that any change, removal or reordering of an event fails the check at the right index, and the record reader is fuzzed.
+`Chain` appends events and seals the chain with a key, giving a record; `check` finds a broken link at its index, a bad seal or a missing part. Done when property tests show that any change, removal or reordering of an event fails the check at the right index, and the record reader is fuzzed. Root item `touchmark-chain` waits for this.
 '''
 
 [[item]]
