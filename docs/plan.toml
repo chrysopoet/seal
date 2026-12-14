@@ -1,0 +1,61 @@
+# What is left to do. Work, not decisions and not current state: the decisions are in docs/adr/,
+# what is built is in the README.
+#
+# One [[item]] for each piece of work. An item is removed when its work is done, and version
+# control keeps the history. A tool checks this file:
+#   - ids are unique, and `after`, `blocked_by`, `adr` and `delivers` name things that exist;
+#   - `after` has no cycle, and the items of horizon "next" are listed in an order `after` allows;
+#   - a `blocked_by` question is still open; once it is answered the blocker is removed;
+#   - a `delivers` claim has no check yet; once it has one, the delivery is removed, and an item
+#     with no delivery left and no other work is done and removed;
+#   - every claim that has no check is delivered by some item;
+#   - `adr` does not repeat an ADR that `delivers` already names.
+#
+# horizon  "next": the order of work now.  "later": designed, not started. A later item becomes an
+#          ADR (and then work) when the owner starts it.
+# after    ids of items that come first.
+# blocked_by  ids of open questions (docs/questions.toml) that stop the item.
+# adr      ids of the ADRs the item concerns, other than those of the claims it delivers.
+# delivers "<adr id>/<claim id>" of the claims the item gives a check.
+
+# --------------------------------------------------------------- next
+
+[[item]]
+id = "chain"
+horizon = "next"
+title = "The chain: append, seal, and check with the index of a broken link"
+adr = ["h7vc"]
+design = '''
+`Chain` appends events and seals the chain with a key, giving a record; `check` finds a broken link at its index, a bad seal or a missing part. Done when property tests show that any change, removal or reordering of an event fails the check at the right index, and the record reader is fuzzed.
+'''
+
+[[item]]
+id = "comparison"
+horizon = "next"
+title = "The comparison with a DSSE envelope signed twice and a decern-ledger chain"
+adr = ["h7vc"]
+after = ["chain"]
+design = '''
+The time to append, seal and check a record of 1,000 and 100,000 events, and the size of a record, recorded with ledgerbook on the same machine. A claim that does not hold is dropped, not softened.
+'''
+
+# --------------------------------------------------------------- later
+
+[[item]]
+id = "standard-form"
+horizon = "later"
+title = "Whether the seal takes RFC 10073's composite form"
+adr = ["h7vc"]
+blocked_by = ["Q1"]
+design = '''
+So that tools other than touchmark can check a seal. Decided in its own ADR after RFC 10073 is read; if taken, the standard's test vectors pass. It changes the signed bytes, so records sealed before it no longer check, as backwards compatibility is not required before a product is public.
+'''
+
+[[item]]
+id = "second-user"
+horizon = "later"
+title = "A second product signs its records with touchmark"
+adr = ["h7vc"]
+design = '''
+Done when its tests use only touchmark's library crates.
+'''
