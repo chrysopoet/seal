@@ -1,10 +1,11 @@
-//! The contract every [`Signer`] and [`Verifier`] passes, alone and through touchmark's hybrid rule.
-//! An adapter's tests call [`check`] with two of its keys and its verifier.
+//! The contract every [`Signer`], [`Verifier`] and [`Digest`] passes, alone and through touchmark's
+//! hybrid rule and chain. An adapter's tests call [`check`] with two of its keys and its verifier,
+//! [`check_digest`] with its digest, and [`check_chain`] with a key and its verifier and digest.
 
 use serde_json::json;
 use touchmark::{
-    encode_public_key, sign, verify, Error, Invalid, Json, Part, Signer, Verifier,
-    PUBLIC_KEY_BYTES, SIGNATURE_BYTES,
+    encode_public_key, sign, verify, Chain, ChainError, Digest, Error, Invalid, Json, Part, Signer,
+    Verifier, PUBLIC_KEY_BYTES, SIGNATURE_BYTES,
 };
 
 /// The domain the contract signs under.
@@ -247,4 +248,76 @@ pub fn each_part_alone_breaks_the_signature(
             "{case}"
         );
     }
+}
+
+/// Runs every case of a [`Digest`]. Panics, naming the case, on the first that fails.
+pub fn check_digest(digest: &dyn Digest) {
+    the_same_bytes_have_the_same_digest(digest);
+    a_changed_added_or_removed_byte_changes_the_digest(digest);
+}
+
+/// The same bytes give the same digest.
+pub fn the_same_bytes_have_the_same_digest(digest: &dyn Digest) {
+    for bytes in [&b""[..], b"bytes", &[0u8; 1000]] {
+        assert_eq!(digest.digest(bytes), digest.digest(bytes), "{bytes:?}");
+    }
+}
+
+/// A changed, added or removed byte changes the digest.
+pub fn a_changed_added_or_removed_byte_changes_the_digest(digest: &dyn Digest) {
+    let bytes = b"touchmark digest contract".to_vec();
+    let of = digest.digest(&bytes);
+    for at in [0, bytes.len() / 2, bytes.len() - 1] {
+        assert_ne!(digest.digest(&flip(&bytes, at)), of, "byte {at} changed");
+    }
+    assert_ne!(digest.digest(&bytes[1..]), of, "a byte removed");
+    assert_ne!(
+        digest.digest(&[&bytes[..], b"\0"].concat()),
+        of,
+        "a byte added"
+    );
+    assert_ne!(
+        digest.digest(b""),
+        digest.digest(b"\0"),
+        "empty and one zero byte"
+    );
+}
+
+/// Runs every case of a chain sealed with `key` and checked with `crypto`, the verifier and the
+/// digest of `key`'s kind. Panics, naming the case, on the first that fails.
+pub fn check_chain<C: Verifier + Digest + Clone>(key: &dyn Signer, crypto: &C) {
+    let mut chain = Chain::new(crypto.clone());
+    for n in 0..3 {
+        assert_eq!(
+            chain.append(json!({"n": n})),
+            Ok(n),
+            "the index of event {n}"
+        );
+    }
+    let record = chain.seal(key, DOMAIN).expect("seals");
+    let checked = touchmark::check(crypto, DOMAIN, &record).expect("a sealed chain checks");
+    assert_eq!(
+        checked.public_key,
+        encode_public_key(key),
+        "the sealer's key"
+    );
+    assert_eq!(
+        checked.events,
+        [&json!({"n": 0}), &json!({"n": 1}), &json!({"n": 2})],
+        "the events"
+    );
+    for index in 0..3 {
+        let mut changed = record.clone();
+        changed["events"][index]["event"]["n"] = json!(9);
+        assert_eq!(
+            touchmark::check(crypto, DOMAIN, &changed),
+            Err(ChainError::Broken { index }),
+            "event {index} changed"
+        );
+    }
+    assert_eq!(
+        touchmark::check(crypto, b"another-domain-1\n", &record),
+        Err(ChainError::Seal(Error::Invalid(Invalid::Ed25519))),
+        "another domain"
+    );
 }

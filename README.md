@@ -1,22 +1,24 @@
 # touchmark
 
-touchmark signs a JSON record with Ed25519 and ML-DSA-65 together, and checks the signature later, offline, with no service. It is a library for Rust programs.
+touchmark appends events to a hash chain and seals it with Ed25519 and ML-DSA-65 together, giving a record that is checked later, offline, with no service: a changed event is found by its index. It is a library for Rust programs.
 
-Part of the [chrysopoet](https://github.com/chrysopoet) family. Stage: incubating (the interface may still change). Built so far: canonical JSON and the hybrid signature. The hash chain is not built yet.
+Part of the [chrysopoet](https://github.com/chrysopoet) family, and its interface may still change. Built: canonical JSON, the hybrid signature and the chain.
+
+Stage: incubating.
 
 ## Why touchmark
 
-- **A signature holds only when both algorithms verify.** Ed25519 and ML-DSA-65 sign the same bytes, and a check fails if either part fails.
-- **A changed record or domain line makes the check fail.** The signed bytes are the caller's domain line and the record in canonical JSON.
-- **A failed check says which check failed.** The error names the part or the length that was wrong, so a caller can act on it.
+- **A changed event is found by its index.** Each event is linked to the one before by a SHA-512 digest, so a changed, removed, moved or added event fails the check at the first event that differs.
+- **A seal holds only when both algorithms verify.** Ed25519 and ML-DSA-65 sign the same bytes, and a check fails if either part fails.
+- **A failed check says which check failed.** The error names the index, the part of the seal or the part of the record that was wrong, so a caller can act on it.
 - **It keeps no key and writes nothing.** The caller keeps the seeds and stores the records.
 - **It is a library alone.** Any Rust program uses it directly; no command is involved.
 
 ### How it works
 
-Each signature is made over the same bytes: a domain line the caller chooses, then the record in canonical JSON. The rule that joins the two algorithms lives in the [core](crates/touchmark/README.md), behind one port per algorithm. Checking a signature tests the algorithm name, the lengths of the key and the value, the canonical form, then each part, so a change anywhere fails the check.
+A chain links each event to the one before: an event's link is the SHA-512 digest of the previous link and the event in canonical JSON. The seal is a hybrid signature of the number of events and the last link, over a domain line the caller chooses. The rules live in the [core](crates/touchmark/README.md), behind one port per algorithm, and a check tests the record's parts, the seal, then each link in order.
 
-Keys are made by an adapter of those ports, built on the AWS-LC cryptography library ([adapter](crates/touchmark-aws-lc/README.md)). Another library or algorithm is another adapter, and the core does not change.
+The ports are implemented by an adapter on the AWS-LC cryptography library ([adapter](crates/touchmark-aws-lc/README.md)), which also makes the keys. Another library or algorithm is another adapter, and the core does not change.
 
 ## Quick start
 
@@ -42,28 +44,42 @@ serde_json = "1"
 
 ### Use
 
-A small program that makes a key, signs a record, checks it, and refuses a changed record. Put this in `src/main.rs`:
+A small program that makes a key, appends three events, seals the chain, checks the record, and refuses it with an event changed. Put this in `src/main.rs`:
 
 ```rust
 use serde_json::json;
+use touchmark::{Chain, ChainError};
 use touchmark_aws_lc::{AwsLc, HybridKey};
 
-// The domain line names what is signed and the version of its form.
-const DOMAIN: &[u8] = b"example-record-1\n";
+// The domain line names what is sealed and the version of its form.
+const DOMAIN: &[u8] = b"example-log-1\n";
 
-let (key, seeds) = HybridKey::generate()?;
-// Keep seeds.as_bytes() secret: HybridKey::from_seeds makes the same key again.
-let record = json!({"event": "started", "at": 1765281600});
-let signature = touchmark::sign(&key, DOMAIN, &record)?;
-let signer = touchmark::verify(&AwsLc, DOMAIN, &record, &signature)?;
-assert_eq!(signer, touchmark::encode_public_key(&key));
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let (key, _seeds) = HybridKey::generate()?;
+    // Keep _seeds.as_bytes() secret: HybridKey::from_seeds makes the same key again.
+    let mut chain = Chain::new(AwsLc);
+    chain.append(json!({"event": "started", "at": 1765281600}))?;
+    chain.append(json!({"event": "read", "path": "notes.txt"}))?;
+    chain.append(json!({"event": "stopped", "exit": 0}))?;
+    let mut record = chain.seal(&key, DOMAIN)?;
+
+    let checked = touchmark::check(&AwsLc, DOMAIN, &record)?;
+    assert_eq!(checked.public_key, touchmark::encode_public_key(&key));
+    println!("record checks: {} events", checked.events.len());
+
+    record["events"][1]["event"]["path"] = json!("secrets.txt");
+    let error = touchmark::check(&AwsLc, DOMAIN, &record).unwrap_err();
+    assert_eq!(error, ChainError::Broken { index: 1 });
+    println!("changed record refused: {error}");
+    Ok(())
+}
 ```
 
 Then run `cargo run`:
 
 ```text
-signature verifies: signer key of 3968 hex characters
-changed record refused: the Ed25519 signature does not match
+record checks: 3 events
+changed record refused: the chain is broken at event 1
 ```
 
 ## Explore further

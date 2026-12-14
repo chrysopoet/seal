@@ -1,5 +1,5 @@
-//! Test support for touchmark: fixed seeds, a fake key and verifier, the contract every
-//! [`Signer`] and [`Verifier`] passes, and generated inputs. It is for tests only.
+//! Test support for touchmark: fixed seeds, a fake key, verifier and digest, the contract every
+//! [`Signer`], [`Verifier`] and [`Digest`] passes, and generated inputs. It is for tests only.
 
 // Every public item is documented: an adapter's tests read this API in rustdoc.
 #![warn(missing_docs)]
@@ -7,7 +7,7 @@
 pub mod contract;
 pub mod generate;
 
-use touchmark::{Part, Signer, SigningFailed, Verifier};
+use touchmark::{Digest, Part, Signer, SigningFailed, Verifier, DIGEST_BYTES};
 
 /// RFC 8032, section 7.1, test 1: the Ed25519 seed, then a fixed ML-DSA-65 seed of 32 bytes of 7.
 /// An adapter made from these seeds has [`RFC_8032_ED25519_PUBLIC_KEY`] as its Ed25519 key.
@@ -106,9 +106,18 @@ impl Signer for FakeKey {
     }
 }
 
-/// The verifier of [`FakeKey`]'s signatures.
+/// The verifier of [`FakeKey`]'s signatures, and a fake digest with no cryptography: any changed
+/// byte of the bytes changes it.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct FakeVerifier;
+
+impl Digest for FakeVerifier {
+    fn digest(&self, bytes: &[u8]) -> [u8; DIGEST_BYTES] {
+        let mut out = [0; DIGEST_BYTES];
+        out.copy_from_slice(&stream(fnv(bytes), DIGEST_BYTES));
+        out
+    }
+}
 
 impl Verifier for FakeVerifier {
     fn verify(&self, part: Part, public_key: &[u8], bytes: &[u8], signature: &[u8]) -> bool {
