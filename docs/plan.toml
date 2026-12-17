@@ -18,6 +18,8 @@
 # adr      ids of the ADRs the item concerns, other than those of the claims it delivers.
 # delivers "<adr id>/<claim id>" of the claims the item gives a check.
 
+# ---- goals
+
 # --------------------------------------------------------------- next
 
 [[item]]
