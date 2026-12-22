@@ -31,6 +31,15 @@ design = '''
 The time to append, seal and check a record of 1,000 and 100,000 events, and the size of a record, recorded with ledgerbook on the same machine. touchmark's own figures are in the measurement `touchmark-chain-cost`, by the spec next to the adapter's example `chain_cost`; this adds the alternatives as cells of it. A claim that does not hold is dropped, not softened.
 '''
 
+[[item]]
+id = "consumer-results"
+horizon = "next"
+title = "Map record outcomes to actionable consumer diagnostics"
+adr = ["h7vc"]
+design = '''
+Show how an application handles the existing Checked and ChainError values without matching display text. Preserve the affected field or zero-based event position when available. Distinguish outcomes with no position and document how to present them without printing event contents. Cover the mapping in a consumer test.
+'''
+
 # --------------------------------------------------------------- later
 
 [[item]]
@@ -58,4 +67,31 @@ title = "Coverage-guided fuzzing of the record reader and canonical JSON"
 adr = ["h7vc"]
 design = '''
 The deterministic fuzz tests run in every cargo test. Coverage-guided fuzzing needs cargo-fuzz and a nightly toolchain, a tool the project does not have: the owner decides whether to install it, and in which test group it runs.
+'''
+
+[[item]]
+id = "record-roundtrip"
+horizon = "later"
+title = "Demonstrate saving and reopening a complete record"
+adr = ["h7vc"]
+design = '''
+Add a runnable consumer example that serializes an existing sealed record, closes the writer and reads it back through the public API in a fresh process. Preserve ordered events and separate file, JSON and library outcomes. Use disposable fixtures and the existing implementation unchanged.
+'''
+
+[[item]]
+id = "event-input"
+horizon = "later"
+title = "Explain supported event values before a long recording session"
+adr = ["h7vc"]
+design = '''
+Document the accepted JSON value types, integer requirements and event index convention at append. Demonstrate a nested unsupported number, a correction and a successful retry without advancing the count on failure. Keep the published record representation unchanged.
+'''
+
+[[item]]
+id = "large-record"
+horizon = "later"
+title = "Describe memory ownership for long event streams"
+adr = ["h7vc"]
+design = '''
+Explain retained event data and borrowed checked results, including the lifetime of the input document. Measure peak memory through ledgerbook for representative event counts and payload sizes in a consumer. Publish practical sizing guidance with conditions, without changing the format or algorithms.
 '''
