@@ -34,6 +34,15 @@ The time to append, seal and check a record of 1,000 and 100,000 events, and the
 # --------------------------------------------------------------- later
 
 [[item]]
+id = "coverage-fuzz"
+horizon = "later"
+title = "Coverage-guided fuzzing of the record reader and canonical JSON"
+adr = ["h7vc"]
+design = '''
+The deterministic fuzz tests run in every cargo test. Coverage-guided fuzzing needs cargo-fuzz and a nightly toolchain, a tool the project does not have: the owner decides whether to install it, and in which test group it runs.
+'''
+
+[[item]]
 id = "standard-form"
 horizon = "later"
 title = "Whether the seal takes RFC 10073's composite form"
@@ -49,13 +58,4 @@ title = "A second product signs its records with touchmark"
 adr = ["h7vc"]
 design = '''
 Done when its tests use only touchmark's library crates.
-'''
-
-[[item]]
-id = "coverage-fuzz"
-horizon = "later"
-title = "Coverage-guided fuzzing of the record reader and canonical JSON"
-adr = ["h7vc"]
-design = '''
-The deterministic fuzz tests run in every cargo test. Coverage-guided fuzzing needs cargo-fuzz and a nightly toolchain, a tool the project does not have: the owner decides whether to install it, and in which test group it runs.
 '''
