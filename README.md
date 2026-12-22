@@ -84,6 +84,8 @@ changed record refused: the chain is broken at event 1
 
 ## Explore further
 
+Run `cargo run -p touchmark-consumer --example record` to save a disposable record and verify it in a second process. The [consumer guide](crates/touchmark-consumer/README.md) covers accepted events, safe diagnostics and memory use.
+
 - **The API:** `cargo doc --workspace --no-deps --open` in the clone builds the reference from the code. The core's page starts with what touchmark is for and how to start.
 - **Decisions:** the design is in [`docs/adr/`](docs/adr/), starting with [ADR h7vc](docs/adr/2026-12-09-124425-h7vc-touchmark-hash-chained-signed-records-as-a-library.md).
 - **Crates:** each crate in [`crates/`](crates/) has its own README, starting with [`touchmark`](crates/touchmark/README.md).

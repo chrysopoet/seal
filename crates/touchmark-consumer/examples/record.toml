@@ -1,0 +1,14 @@
+# From the product root, run ledgerbook spec check on this file before spec run.
+spec = 1
+measurement = "touchmark-consumer-memory"
+setup = ["cargo", "build", "--release", "-p", "touchmark-consumer", "--example", "record"]
+command = ["target/release/examples/record", "memory", "{events}", "{bytes}"]
+group = "{events}-events-{bytes}-bytes"
+output = "none"
+repeat = 3
+order = "interleaved"
+timeout = "10s"
+
+[grid]
+events = [1000, 10000]
+bytes = [32, 1024]

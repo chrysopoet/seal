@@ -6,6 +6,52 @@ use serde_json::{json, Value as Json};
 use touchmark::{Chain, ChainError, Error, Invalid};
 use touchmark_aws_lc::{AwsLc, HybridKey};
 
+#[path = "../examples/record/result.rs"]
+mod result;
+
+#[test]
+fn decisions_retain_only_available_locations() {
+    use result::{decide, Decision};
+    let (key, _) = HybridKey::generate().unwrap();
+    let document = run_document(&key);
+    let checked = touchmark::check(&AwsLc, DOMAIN, &document["log"]).unwrap();
+    let expected = touchmark::encode_public_key(&key);
+    assert_eq!(decide(Ok(&checked), &expected), Decision::Accept(3));
+    assert_eq!(decide(Ok(&checked), ""), Decision::UnexpectedSigner);
+    for (error, decision) in [
+        (
+            ChainError::Malformed { field: "count" },
+            Decision::InspectField("count"),
+        ),
+        (
+            ChainError::Seal(Error::Malformed { field: "value" }),
+            Decision::InspectSealField("value"),
+        ),
+        (ChainError::Broken { index: 0 }, Decision::InspectEvent(0)),
+        (ChainError::Head, Decision::RejectRecord),
+        (
+            ChainError::Seal(Error::Invalid(Invalid::Algorithm)),
+            Decision::RejectSeal,
+        ),
+    ] {
+        assert_eq!(decide(Err(error), &expected), decision);
+    }
+}
+
+#[test]
+fn a_rejected_number_does_not_consume_an_event_index() {
+    let mut log = Chain::new(AwsLc);
+    assert_eq!(log.append(json!([null, true, "open"])), Ok(0));
+    for value in [2.5, 2.0] {
+        let event = json!({"samples": [{"seconds": value}]});
+        assert!(matches!(log.append(event), Err(Error::NotCanonical { .. })));
+        assert_eq!(log.len(), 1);
+    }
+    let fixed = json!({"samples": [{"milliseconds": 2500}]});
+    assert_eq!(log.append(fixed), Ok(1));
+    assert_eq!(log.len(), 2);
+}
+
 const DOMAIN: &[u8] = b"consumer-log-1\n";
 
 /// A run's document, with its log of events sealed by `key`.
