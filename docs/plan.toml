@@ -59,3 +59,11 @@ adr = ["h7vc"]
 design = '''
 Done when its tests use only touchmark's library crates.
 '''
+
+[[item]]
+id = "compounder-execution"
+horizon = "later"
+title = "Verify the history of dispatched operations"
+design = '''
+Seal a redacted stream of request IDs, operation IDs, outcomes and receipt references through an optional observer. Verify offline that altered or reordered events fail and that arguments, source and secrets are absent. Exercise this optional adapter with a fixture for the Chrysopoet compounder-execution comparison.
+'''
