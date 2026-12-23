@@ -34,12 +34,11 @@ The time to append, seal and check a record of 1,000 and 100,000 events, and the
 # --------------------------------------------------------------- later
 
 [[item]]
-id = "coverage-fuzz"
+id = "compounder-execution"
 horizon = "later"
-title = "Coverage-guided fuzzing of the record reader and canonical JSON"
-adr = ["h7vc"]
+title = "Verify the history of dispatched operations"
 design = '''
-The deterministic fuzz tests run in every cargo test. Coverage-guided fuzzing needs cargo-fuzz and a nightly toolchain, a tool the project does not have: the owner decides whether to install it, and in which test group it runs.
+Seal a redacted stream of request IDs, operation IDs, outcomes and receipt references through an optional observer. Verify offline that altered or reordered events fail and that arguments, source and secrets are absent. Exercise this optional adapter with a fixture for the Chrysopoet compounder-execution comparison.
 '''
 
 [[item]]
@@ -48,6 +47,24 @@ horizon = "later"
 title = "Link a reviewed change to the actions that produced it"
 design = '''
 Record graph identity, redacted inputs, skips and world receipts. Verify the approved patch links to the original seed and detect reordered or missing actions without recording secrets.
+'''
+
+[[item]]
+id = "attempt-receipt"
+horizon = "later"
+title = "Verify which operation and revision produced a reported outcome"
+after = ["action-chain"]
+design = '''
+Bind attempt-local parent IDs, revision, terminal state and observation digests into an offline fixture receipt. Verify an omitted refusal, a swapped revision and a replayed completion are rejected. Keep raw inputs and secret values outside the receipt. Integrity alone does not establish a correct repair.
+'''
+
+[[item]]
+id = "coverage-fuzz"
+horizon = "later"
+title = "Coverage-guided fuzzing of the record reader and canonical JSON"
+adr = ["h7vc"]
+design = '''
+The deterministic fuzz tests run in every cargo test. Coverage-guided fuzzing needs cargo-fuzz and a nightly toolchain, a tool the project does not have: the owner decides whether to install it, and in which test group it runs.
 '''
 
 [[item]]
@@ -75,12 +92,4 @@ title = "A second product signs its records with touchmark"
 adr = ["h7vc"]
 design = '''
 Done when its tests use only touchmark's library crates.
-'''
-
-[[item]]
-id = "compounder-execution"
-horizon = "later"
-title = "Verify the history of dispatched operations"
-design = '''
-Seal a redacted stream of request IDs, operation IDs, outcomes and receipt references through an optional observer. Verify offline that altered or reordered events fail and that arguments, source and secrets are absent. Exercise this optional adapter with a fixture for the Chrysopoet compounder-execution comparison.
 '''
