@@ -43,6 +43,14 @@ The deterministic fuzz tests run in every cargo test. Coverage-guided fuzzing ne
 '''
 
 [[item]]
+id = "action-chain"
+horizon = "later"
+title = "Link a reviewed change to the actions that produced it"
+design = '''
+Record graph identity, redacted inputs, skips and world receipts. Verify the approved patch links to the original seed and detect reordered or missing actions without recording secrets.
+'''
+
+[[item]]
 id = "standard-form"
 horizon = "later"
 title = "Whether the seal takes RFC 10073's composite form"
