@@ -51,6 +51,15 @@ Record graph identity, redacted inputs, skips and world receipts. Verify the app
 '''
 
 [[item]]
+id = "profile-evidence"
+horizon = "later"
+title = "Bind a recommended measurement to conditions and provenance"
+after = ["action-chain"]
+design = '''
+Verify local fixture receipts over model identity, runtime, device, context, cache and measured value. Reject substitution of a single condition, expired provenance and a missing source. Distinguish integrity from confidence in the measurement.
+'''
+
+[[item]]
 id = "standard-form"
 horizon = "later"
 title = "Whether the seal takes RFC 10073's composite form"
