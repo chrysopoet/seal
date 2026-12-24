@@ -11,7 +11,8 @@ Inspect a solution with `cr8ctl model show adr:ID`. Revise its Decision section 
 
 ## Goals
 
-No goal recorded.
+- **Current** · `record-cost` Compare the cost of verifiable event histories
+  - [ ] `zqbg/c1` Reports cover both comparison formats at 1,000 and 100,000 events with elapsed time, stored size and equivalent verification outcomes.
 
 ## Plan
 
@@ -33,3 +34,5 @@ No goal recorded.
 
 - [`h7vc` touchmark: hash-chained signed records as a library](adr/2026-12-09-124425-h7vc-touchmark-hash-chained-signed-records-as-a-library.md#decision)
   > **Stage:** incubating.
+- [`zqbg` Compare the cost of verifiable event histories](adr/2026-12-24-201728-zqbg-compare-the-cost-of-verifiable-event-histories.md#decision)
+  > Measure append, seal and verification on the same machine and event sets.
