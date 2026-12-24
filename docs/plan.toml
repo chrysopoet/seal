@@ -1,3 +1,5 @@
+namespace = "chrysopoet/touchmark"
+
 # What is left to do. Work, not decisions and not current state: the decisions are in docs/adr/,
 # what is built is in the README.
 #
@@ -28,7 +30,7 @@ adr = "zqbg"
 # --------------------------------------------------------------- next
 
 [[item]]
-id = "comparison"
+id = "chrysopoet/touchmark/comparison"
 horizon = "next"
 title = "The comparison with a DSSE envelope signed twice and a decern-ledger chain"
 adr = ["h7vc"]
@@ -40,7 +42,7 @@ The time to append, seal and check a record of 1,000 and 100,000 events, and the
 # --------------------------------------------------------------- later
 
 [[item]]
-id = "compounder-execution"
+id = "chrysopoet/touchmark/compounder-execution"
 horizon = "later"
 title = "Verify the history of dispatched operations"
 design = '''
@@ -48,7 +50,7 @@ Seal a redacted stream of request IDs, operation IDs, outcomes and receipt refer
 '''
 
 [[item]]
-id = "action-chain"
+id = "chrysopoet/touchmark/action-chain"
 horizon = "later"
 title = "Link a reviewed change to the actions that produced it"
 design = '''
@@ -56,16 +58,16 @@ Record graph identity, redacted inputs, skips and world receipts. Verify the app
 '''
 
 [[item]]
-id = "attempt-receipt"
+id = "chrysopoet/touchmark/attempt-receipt"
 horizon = "later"
 title = "Verify which operation and revision produced a reported outcome"
-after = ["action-chain"]
+after = ["chrysopoet/touchmark/action-chain"]
 design = '''
 Bind attempt-local parent IDs, revision, terminal state and observation digests into an offline fixture receipt. Verify an omitted refusal, a swapped revision and a replayed completion are rejected. Keep raw inputs and secret values outside the receipt. Integrity alone does not establish a correct repair.
 '''
 
 [[item]]
-id = "coverage-fuzz"
+id = "chrysopoet/touchmark/coverage-fuzz"
 horizon = "later"
 title = "Coverage-guided fuzzing of the record reader and canonical JSON"
 adr = ["h7vc"]
@@ -74,16 +76,16 @@ The deterministic fuzz tests run in every cargo test. Coverage-guided fuzzing ne
 '''
 
 [[item]]
-id = "profile-evidence"
+id = "chrysopoet/touchmark/profile-evidence"
 horizon = "later"
 title = "Bind a recommended measurement to conditions and provenance"
-after = ["action-chain"]
+after = ["chrysopoet/touchmark/action-chain"]
 design = '''
 Verify local fixture receipts over model identity, runtime, device, context, cache and measured value. Reject substitution of a single condition, expired provenance and a missing source. Distinguish integrity from confidence in the measurement.
 '''
 
 [[item]]
-id = "standard-form"
+id = "chrysopoet/touchmark/standard-form"
 horizon = "later"
 title = "Whether the seal takes RFC 10073's composite form"
 adr = ["h7vc"]
@@ -92,7 +94,7 @@ Not taken now (question Q1, answered in ADR h7vc). Taken by a rewrite of ADR h7v
 '''
 
 [[item]]
-id = "second-user"
+id = "chrysopoet/touchmark/second-user"
 horizon = "later"
 title = "A second product signs its records with touchmark"
 adr = ["h7vc"]
