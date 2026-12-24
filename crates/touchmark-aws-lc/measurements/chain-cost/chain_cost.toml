@@ -1,5 +1,5 @@
 # The cost of a chain on the real parts, recorded with ledgerbook. Run from the product root:
-#   ledgerbook spec run crates/touchmark-aws-lc/examples/chain_cost.toml
+#   ledgerbook spec run crates/touchmark-aws-lc/measurements/chain-cost/chain_cost.toml
 spec = 1
 measurement = "touchmark-chain-cost"
 setup = ["cargo", "build", "--release", "-p", "touchmark-aws-lc", "--example", "chain_cost"]

@@ -16,7 +16,7 @@ The chain owns every appended value and link. Sealing creates a separate JSON do
 
 ## Sizing a session
 
-The [Ledgerbook spec](examples/record.toml) keeps the chain, sealed document and checked references alive together. Each event contains an integer index and an ASCII string of the indicated size. The figures include the process and libraries. On an Apple M5 Pro running macOS 27.2.1, Rust 1.100.0 release build, all 12 interleaved runs in batch `20261222T133907-8c41` completed. Each row gives the median and range of three peak resident memory readings.
+The [Ledgerbook spec](measurements/record/record.toml) keeps the chain, sealed document and checked references alive together. Each event contains an integer index and an ASCII string of the indicated size. The figures include the process and libraries. On an Apple M5 Pro running macOS 27.2.1, Rust 1.100.0 release build, all 12 interleaved runs in batch `20261222T133907-8c41` completed. Each row gives the median and range of three peak resident memory readings.
 
 | Events | Payload bytes | Median MiB | Range MiB |
 |---:|---:|---:|---:|
@@ -25,7 +25,7 @@ The [Ledgerbook spec](examples/record.toml) keeps the chain, sealed document and
 | 10,000 | 32 | 41.281 | 41.188–41.297 |
 | 10,000 | 1,024 | 69.797 | 69.750–69.812 |
 
-For the largest fixture, allow more than 70 MiB per concurrent consumer plus room for the rest of the application. A serialized buffer or larger nested objects can raise the peak. Before choosing limits for another workload, run `ledgerbook spec check crates/touchmark-consumer/examples/record.toml`, then `ledgerbook spec run` with that path. Use the returned batch ID with `ledgerbook summary --measurement touchmark-consumer-memory --observation peak_memory --batch ID`.
+For the largest fixture, allow more than 70 MiB per concurrent consumer plus room for the rest of the application. A serialized buffer or larger nested objects can raise the peak. Before choosing limits for another workload, run `ledgerbook spec check crates/touchmark-consumer/measurements/record/record.toml`, then `ledgerbook spec run` with that path. Use the returned batch ID with `ledgerbook summary --measurement touchmark-consumer-memory --observation peak_memory --batch ID`.
 
 ## What the tests do
 
