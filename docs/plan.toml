@@ -101,3 +101,13 @@ adr = ["chrysopoet/touchmark/h7vc"]
 design = '''
 Done when its tests use only touchmark's library crates.
 '''
+
+[[item]]
+id = "chrysopoet/touchmark/grant-evidence"
+horizon = "later"
+title = "Verify that executed operations match their recorded grants"
+after = ["chrysopoet/touchmark/compounder-execution"]
+acceptance = "Reject a substituted grant, wrong revision, missing denial or execution after refusal. Accept a valid history and confirm fixtures expose no paths, arguments or secrets."
+design = '''
+Helios priority 2 of 6. Extend touchmark/compounder-execution with policy revision, scoped grant fingerprint and allow or deny outcome from ampoule/effect-grants. Correlate with execution receipts offline using opaque identifiers.
+'''

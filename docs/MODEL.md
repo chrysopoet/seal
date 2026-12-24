@@ -29,6 +29,7 @@ Inspect a solution with `cr8ctl model show adr:ID`. Revise its Decision section 
 - `chrysopoet/touchmark/profile-evidence` Bind a recommended measurement to conditions and provenance · after `chrysopoet/touchmark/action-chain`
 - `chrysopoet/touchmark/standard-form` Whether the seal takes RFC 10073's composite form
 - `chrysopoet/touchmark/second-user` A second product signs its records with touchmark
+- `chrysopoet/touchmark/grant-evidence` Verify that executed operations match their recorded grants · after `chrysopoet/touchmark/compounder-execution`
 
 ## Decisions
 
