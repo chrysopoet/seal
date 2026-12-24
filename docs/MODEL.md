@@ -33,3 +33,5 @@ No goal recorded.
 
 - [`h7vc` touchmark: hash-chained signed records as a library](adr/2026-12-09-124425-h7vc-touchmark-hash-chained-signed-records-as-a-library.md#decision)
   > **Stage:** incubating.
+- [`zqbg` Compare the cost of verifiable event histories](adr/2026-12-24-201728-zqbg-compare-the-cost-of-verifiable-event-histories.md#decision)
+  > Measure append, seal and verification on the same machine and event sets.
