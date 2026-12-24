@@ -1,6 +1,6 @@
 [["docs/adr/2026-12-09-124425-h7vc-touchmark-hash-chained-signed-records-as-a-library.md"]]
 heading = """
-# ADR h7vc: touchmark: hash-chained signed records as a library
+# ADR chrysopoet/touchmark/h7vc: touchmark: hash-chained signed records as a library
 """
 body = """
 
@@ -170,7 +170,7 @@ body = """
 
 [["docs/adr/2026-12-24-201728-zqbg-compare-the-cost-of-verifiable-event-histories.md"]]
 heading = """
-# ADR zqbg: Compare the cost of verifiable event histories
+# ADR chrysopoet/touchmark/zqbg: Compare the cost of verifiable event histories
 """
 body = """
 
