@@ -1,4 +1,4 @@
-# ADR h7vc: touchmark: hash-chained signed records as a library
+# ADR chrysopoet/touchmark/h7vc: touchmark: hash-chained signed records as a library
 
 ## Context
 

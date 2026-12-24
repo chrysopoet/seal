@@ -23,9 +23,9 @@ namespace = "chrysopoet/touchmark"
 # ---- goals
 
 [[goal]]
-id = "record-cost"
+id = "chrysopoet/touchmark/record-cost"
 title = "Compare the cost of verifiable event histories"
-adr = "zqbg"
+adr = "chrysopoet/touchmark/zqbg"
 
 # --------------------------------------------------------------- next
 
@@ -33,8 +33,8 @@ adr = "zqbg"
 id = "chrysopoet/touchmark/comparison"
 horizon = "next"
 title = "The comparison with a DSSE envelope signed twice and a decern-ledger chain"
-adr = ["h7vc"]
-delivers = ["zqbg/c1"]
+adr = ["chrysopoet/touchmark/h7vc"]
+delivers = ["chrysopoet/touchmark/zqbg/c1"]
 design = '''
 The time to append, seal and check a record of 1,000 and 100,000 events, and the size of a record, recorded with ledgerbook on the same machine. touchmark's own figures are in the measurement `touchmark-chain-cost`, by the spec next to the adapter's example `chain_cost`; this adds the alternatives as cells of it. A claim that does not hold is dropped, not softened.
 '''
@@ -70,7 +70,7 @@ Bind attempt-local parent IDs, revision, terminal state and observation digests 
 id = "chrysopoet/touchmark/coverage-fuzz"
 horizon = "later"
 title = "Coverage-guided fuzzing of the record reader and canonical JSON"
-adr = ["h7vc"]
+adr = ["chrysopoet/touchmark/h7vc"]
 design = '''
 The deterministic fuzz tests run in every cargo test. Coverage-guided fuzzing needs cargo-fuzz and a nightly toolchain, a tool the project does not have: the owner decides whether to install it, and in which test group it runs.
 '''
@@ -88,7 +88,7 @@ Verify local fixture receipts over model identity, runtime, device, context, cac
 id = "chrysopoet/touchmark/standard-form"
 horizon = "later"
 title = "Whether the seal takes RFC 10073's composite form"
-adr = ["h7vc"]
+adr = ["chrysopoet/touchmark/h7vc"]
 design = '''
 Not taken now (question Q1, answered in ADR h7vc). Taken by a rewrite of ADR h7vc when a tool other than touchmark must check a seal and an audited library gives the ML-DSA-65 part its context string, which aws-lc-rs 1.19 does not; then the standard's test vectors pass. It changes the signed bytes and the key order, so records sealed before it no longer check, as backwards compatibility is not required before a product is public.
 '''
@@ -97,7 +97,7 @@ Not taken now (question Q1, answered in ADR h7vc). Taken by a rewrite of ADR h7v
 id = "chrysopoet/touchmark/second-user"
 horizon = "later"
 title = "A second product signs its records with touchmark"
-adr = ["h7vc"]
+adr = ["chrysopoet/touchmark/h7vc"]
 design = '''
 Done when its tests use only touchmark's library crates.
 '''
