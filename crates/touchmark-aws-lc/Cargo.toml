@@ -13,3 +13,7 @@ aws-lc-rs.workspace = true
 [dev-dependencies]
 touchmark-testkit = { path = "../touchmark-testkit" }
 serde_json.workspace = true
+
+[[example]]
+name = "chain_cost"
+path = "measurements/chain-cost/chain_cost.rs"
