@@ -3,15 +3,29 @@
 spec = 1
 measurement = "touchmark-chain-cost"
 setup = ["cargo", "build", "--release", "-p", "touchmark-aws-lc", "--example", "chain_cost"]
-command = ["target/release/examples/chain_cost", "{events}"]
-group = "events-{events}"
+command = ["target/release/examples/chain_cost", "{events}", "{format}"]
+group = "{format}-{events}"
 warmup = 1
-repeat = 10
+repeat = 3
 order = "interleaved"
 timeout = "2m"
 
+[conditions]
+item = "chrysopoet/touchmark/comparison"
+
 [grid]
+format = ["touchmark", "dsse", "decern"]
 events = [1000, 100000]
+
+[[observe]]
+name = "verified"
+pointer = "/verified"
+unit = "count"
+
+[[observe]]
+name = "rejected_change"
+pointer = "/rejected_change"
+unit = "count"
 
 [[observe]]
 name = "append_seal_ms"
