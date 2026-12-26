@@ -14,3 +14,8 @@ check = "test crates/touchmark-consumer/tests/dispatch.rs::approved_patch_binds_
 id = "c3"
 text = "Attempt receipts require local parents, the expected revision and one terminal outcome per operation."
 check = "test crates/touchmark-consumer/tests/dispatch.rs::attempt_rejects_omissions_revision_changes_and_replay"
+
+[[claim]]
+id = "c4"
+text = "A profile binds every condition, value and source and expires at its stated deadline."
+check = "test crates/touchmark-consumer/tests/dispatch.rs::profile_requires_current_source_and_exact_conditions"

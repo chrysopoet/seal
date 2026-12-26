@@ -75,6 +75,46 @@ fn attempt_rejects_omissions_revision_changes_and_replay() {
     assert!(!attempt.accepts(&attempt.record(&key).unwrap(), &trusted));
 }
 
+#[test]
+fn profile_requires_current_source_and_exact_conditions() {
+    use receipts::profile::*;
+    let (key, _) = HybridKey::generate().unwrap();
+    let trusted = touchmark::encode_public_key(&key);
+    let p = Profile {
+        model: [1; 32],
+        runtime: 2,
+        device: 3,
+        context: 4096,
+        cached: false,
+        elapsed_us: 567,
+        source: Some(8),
+        expires: 100,
+    };
+    let record = p.record(&key).unwrap();
+    assert!(p.accepts(&record, &trusted, 99));
+    assert!(!p.accepts(&record, &trusted, 100));
+    for other in [
+        Profile {
+            model: [2; 32],
+            ..p
+        },
+        Profile { runtime: 5, ..p },
+        Profile { device: 7, ..p },
+        Profile { context: 8192, ..p },
+        Profile { cached: true, ..p },
+        Profile { elapsed_us: 9, ..p },
+        Profile {
+            source: Some(2),
+            ..p
+        },
+        Profile { expires: 200, ..p },
+    ] {
+        assert!(!other.accepts(&record, &trusted, 99));
+    }
+    let missing = Profile { source: None, ..p };
+    assert!(!missing.accepts(&missing.record(&key).unwrap(), &trusted, 99));
+}
+
 fn dispatch(observer: Option<&mut Observer>, args: &str, source: &str) -> Dispatch {
     let event = Dispatch {
         request: 12,
