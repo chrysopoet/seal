@@ -115,6 +115,72 @@ fn profile_requires_current_source_and_exact_conditions() {
     assert!(!missing.accepts(&missing.record(&key).unwrap(), &trusted, 99));
 }
 
+#[test]
+fn execution_requires_the_recorded_grant() {
+    use receipts::grants::*;
+    let (key, _) = HybridKey::generate().unwrap();
+    let trusted = touchmark::encode_public_key(&key);
+    let allow = Grant {
+        request: 1,
+        operation: 2,
+        scope_fingerprint: [7; 32],
+        policy_revision: 3,
+        allowed: true,
+    };
+    let deny = Grant {
+        request: 2,
+        allowed: false,
+        ..allow
+    };
+    let done = Dispatch {
+        request: 1,
+        operation: 2,
+        outcome: Outcome::Completed { receipt: 9 },
+    };
+    let refused = Dispatch {
+        request: 2,
+        operation: 2,
+        outcome: Outcome::Refused,
+    };
+    let log = [done, refused];
+    let grants = [allow, deny];
+    let history = record(&key, &grants, &log).unwrap();
+    assert!(accepts(&history, &trusted, &grants, &log));
+    for other in [
+        Grant {
+            scope_fingerprint: [8; 32],
+            ..allow
+        },
+        Grant {
+            policy_revision: 4,
+            ..allow
+        },
+    ] {
+        assert!(!accepts(&history, &trusted, &[other, deny], &log));
+    }
+    assert!(!accepts(&history, &trusted, &[allow], &[done]));
+    assert!(!accepts(
+        &history,
+        &trusted,
+        &grants,
+        &[done, Dispatch { request: 2, ..done }]
+    ));
+    let retry = Grant {
+        request: 2,
+        ..allow
+    };
+    assert!(record(
+        &key,
+        &[deny, retry],
+        &[refused, Dispatch { request: 2, ..done }]
+    )
+    .is_none());
+    assert!(record(&key, &grants, &[done]).is_none());
+    for forbidden in ["path", "args", "secret", "/"] {
+        assert!(!history.to_string().contains(forbidden));
+    }
+}
+
 fn dispatch(observer: Option<&mut Observer>, args: &str, source: &str) -> Dispatch {
     let event = Dispatch {
         request: 12,

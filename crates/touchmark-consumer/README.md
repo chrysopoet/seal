@@ -2,6 +2,16 @@
 
 A stand-in for a product that signs records with [`touchmark`](../touchmark/README.md) and [`touchmark-aws-lc`](../touchmark-aws-lc/README.md).
 
+## Verify offline fixtures
+
+Run `cargo test -p touchmark-consumer --test dispatch` from the repository root.
+The [observer](examples/receipts/mod.rs) accepts opaque dispatch outcomes.
+The [tests](tests/dispatch.rs) show how to check a reviewed patch, attempt,
+profile and grant against independent expectations. Supply opaque references
+and digests, keeping their mapping outside the history. The grant fixture uses
+synthetic scoped fingerprints while Ampoule's effect-grants work is pending.
+Integrity alone cannot establish repair correctness or measurement confidence.
+
 ## Save and reopen a record
 
 From the repository root run `cargo run -p touchmark-consumer --example record`. The [example](examples/record/main.rs) creates a disposable directory and signs two ordered events with a fresh key. It closes the file, starts a new reader process with the expected public key, then removes the fixture. The reader prints only the accepted count. It separates file errors, invalid JSON and library refusals. An application must get its expected key from a trusted source independent of the file.
