@@ -85,6 +85,12 @@ impl FakeKey {
     }
 }
 
+impl Digest for FakeKey {
+    fn digest(&self, bytes: &[u8]) -> [u8; DIGEST_BYTES] {
+        FakeVerifier.digest(bytes)
+    }
+}
+
 impl Signer for FakeKey {
     fn export_public_key(&self, part: Part) -> Vec<u8> {
         let mut key = fake_public_key(self.seed, part);
@@ -94,11 +100,20 @@ impl Signer for FakeKey {
         key
     }
 
-    fn sign(&self, part: Part, bytes: &[u8]) -> Result<Vec<u8>, SigningFailed> {
-        if self.fails(part, Failure::Refuse) {
+    fn sign_with_context(
+        &self,
+        part: Part,
+        bytes: &[u8],
+        context: &[u8],
+    ) -> Result<Vec<u8>, SigningFailed> {
+        if (part == Part::Ed25519 && !context.is_empty()) || self.fails(part, Failure::Refuse) {
             return Err(SigningFailed);
         }
-        let mut signature = fake_signature(part, &fake_public_key(self.seed, part), bytes);
+        let mut signature = fake_signature(
+            part,
+            &fake_public_key(self.seed, part),
+            &[context, bytes].concat(),
+        );
         if self.fails(part, Failure::ShortSignature) {
             signature.pop();
         }
@@ -120,9 +135,17 @@ impl Digest for FakeVerifier {
 }
 
 impl Verifier for FakeVerifier {
-    fn verify(&self, part: Part, public_key: &[u8], bytes: &[u8], signature: &[u8]) -> bool {
-        public_key.len() == part.public_key_bytes()
-            && signature == fake_signature(part, public_key, bytes).as_slice()
+    fn verify_with_context(
+        &self,
+        part: Part,
+        public_key: &[u8],
+        bytes: &[u8],
+        context: &[u8],
+        signature: &[u8],
+    ) -> bool {
+        (part != Part::Ed25519 || context.is_empty())
+            && public_key.len() == part.public_key_bytes()
+            && signature == fake_signature(part, public_key, &[context, bytes].concat()).as_slice()
     }
 }
 

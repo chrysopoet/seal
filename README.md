@@ -7,11 +7,11 @@ coverage-guided testing. With nightly Rust and cargo-fuzz installed run
 The isolated fuzz workspace uses test doubles for chain structure and checks
 canonical JSON round trips. Preserve failing inputs as deterministic regressions.
 
-[Compare measured history costs](docs/results/chain-cost.md) for Touchmark, DSSE and decern-ledger.
+[Compare pre-migration history costs](docs/results/chain-cost.md) for Touchmark, DSSE and decern-ledger.
 
 touchmark appends events to a hash chain and seals it with Ed25519 and ML-DSA-65 together, giving a record that is checked later, offline, with no service: a changed event is found by its index. It is a library for Rust programs.
 
-Part of the [chrysopoet](https://github.com/chrysopoet) family, and its interface may still change. Built: canonical JSON, the hybrid signature and the chain.
+The default signature is now [RFC 10073](crates/touchmark/README.md). Generate fresh keys and distribute new trust pins. Verify archived signatures with the previous release and its trusted keys. The [adapter guide](crates/touchmark-aws-lc/README.md) covers interoperability and library requirements.
 
 Stage: incubating.
 

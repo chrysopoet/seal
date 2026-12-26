@@ -139,7 +139,7 @@ pub fn a_wrong_length_or_part_is_false_not_a_panic(key: &dyn Signer, verifier: &
 /// A document signed with touchmark verifies, and gives the signer's key.
 pub fn a_signed_document_verifies_with_its_signers_key(key: &dyn Signer, verifier: &dyn Verifier) {
     let signature = sign(key, DOMAIN, &document()).expect("signs");
-    assert_eq!(signature["algorithm"], "ed25519+ml-dsa-65");
+    assert_eq!(signature["algorithm"], "id-MLDSA65-Ed25519-SHA512");
     assert_eq!(
         signature["public_key"].as_str().unwrap().len(),
         2 * PUBLIC_KEY_BYTES
@@ -165,11 +165,8 @@ pub fn each_part_alone_breaks_the_signature(
     let value = signature["value"].as_str().unwrap().to_string();
     let public = signature["public_key"].as_str().unwrap().to_string();
     let theirs = encode_public_key(other);
-    // The hex of the Ed25519 part ends here, in the value and in the key.
-    let (ed_value, ed_key) = (
-        2 * Part::Ed25519.signature_bytes(),
-        2 * Part::Ed25519.public_key_bytes(),
-    );
+    let ml_value = 2 * Part::MlDsa65.signature_bytes();
+    let ml_key = 2 * Part::MlDsa65.public_key_bytes();
     let flip_hex = |text: &str, at: usize| {
         let mut bytes = text.as_bytes().to_vec();
         bytes[at] = if bytes[at] == b'0' { b'1' } else { b'0' };
@@ -193,43 +190,43 @@ pub fn each_part_alone_breaks_the_signature(
         (
             "the Ed25519 signature changed",
             "value",
-            flip_hex(&value, 0),
+            flip_hex(&value, ml_value),
             Invalid::Ed25519,
         ),
         (
             "the ML-DSA-65 signature changed",
             "value",
-            flip_hex(&value, value.len() - 1),
+            flip_hex(&value, 0),
             Invalid::MlDsa65,
         ),
         (
             "the ML-DSA-65 signature stripped",
             "value",
-            value[..ed_value].to_string(),
+            value[ml_value..].to_string(),
             Invalid::SignatureLength,
         ),
         (
             "the Ed25519 signature stripped",
             "value",
-            value[ed_value..].to_string(),
+            value[..ml_value].to_string(),
             Invalid::SignatureLength,
         ),
         (
             "another Ed25519 key",
             "public_key",
-            format!("{}{}", &theirs[..ed_key], &public[ed_key..]),
+            format!("{}{}", &public[..ml_key], &theirs[ml_key..]),
             Invalid::Ed25519,
         ),
         (
             "another ML-DSA-65 key",
             "public_key",
-            format!("{}{}", &public[..ed_key], &theirs[ed_key..]),
+            format!("{}{}", &theirs[..ml_key], &public[ml_key..]),
             Invalid::MlDsa65,
         ),
         (
             "the ML-DSA-65 key stripped",
             "public_key",
-            public[..ed_key].to_string(),
+            public[ml_key..].to_string(),
             Invalid::PublicKeyLength,
         ),
         (

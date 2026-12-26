@@ -43,7 +43,7 @@ fn a_forged_record_or_a_record_of_another_kind_is_refused() {
             &AwsLc,
             DOMAIN,
             &record,
-            &json!({"algorithm": "ed25519+ml-dsa-65"})
+            &json!({"algorithm": "id-MLDSA65-Ed25519-SHA512"})
         ),
         Err(Error::Malformed {
             field: "public_key"

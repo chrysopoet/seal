@@ -11,7 +11,8 @@
 use std::fmt;
 
 use aws_lc_rs::signature::{
-    Ed25519KeyPair, KeyPair, PqdsaKeyPair, UnparsedPublicKey, ED25519, ML_DSA_65, ML_DSA_65_SIGNING,
+    Ed25519KeyPair, KeyPair, ParsedPublicKey, PqdsaKeyPair, PqdsaVerifier, UnparsedPublicKey,
+    ED25519, ML_DSA_65, ML_DSA_65_SIGNING,
 };
 use touchmark::{Digest, Part, Signer, SigningFailed, Verifier, DIGEST_BYTES};
 
@@ -94,6 +95,12 @@ impl HybridKey {
     }
 }
 
+impl Digest for HybridKey {
+    fn digest(&self, bytes: &[u8]) -> [u8; DIGEST_BYTES] {
+        AwsLc.digest(bytes)
+    }
+}
+
 impl Signer for HybridKey {
     fn export_public_key(&self, part: Part) -> Vec<u8> {
         match part {
@@ -102,14 +109,20 @@ impl Signer for HybridKey {
         }
     }
 
-    fn sign(&self, part: Part, bytes: &[u8]) -> Result<Vec<u8>, SigningFailed> {
+    fn sign_with_context(
+        &self,
+        part: Part,
+        bytes: &[u8],
+        context: &[u8],
+    ) -> Result<Vec<u8>, SigningFailed> {
         match part {
+            Part::Ed25519 if !context.is_empty() => Err(SigningFailed),
             Part::Ed25519 => Ok(self.ed25519.sign(bytes).as_ref().to_vec()),
             Part::MlDsa65 => {
                 let mut signature = vec![0u8; part.signature_bytes()];
                 let written = self
                     .ml_dsa
-                    .sign(bytes, &mut signature)
+                    .sign_with_context(bytes, context, &mut signature)
                     .map_err(|_| SigningFailed)?;
                 signature.truncate(written);
                 Ok(signature)
@@ -123,18 +136,32 @@ impl Signer for HybridKey {
 pub struct AwsLc;
 
 impl Verifier for AwsLc {
-    fn verify(&self, part: Part, public_key: &[u8], bytes: &[u8], signature: &[u8]) -> bool {
+    fn verify_with_context(
+        &self,
+        part: Part,
+        public_key: &[u8],
+        bytes: &[u8],
+        context: &[u8],
+        signature: &[u8],
+    ) -> bool {
         if public_key.len() != part.public_key_bytes() || signature.len() != part.signature_bytes()
         {
             return false;
         }
         match part {
-            Part::Ed25519 => UnparsedPublicKey::new(&ED25519, public_key)
-                .verify(bytes, signature)
-                .is_ok(),
-            Part::MlDsa65 => UnparsedPublicKey::new(&ML_DSA_65, public_key)
-                .verify(bytes, signature)
-                .is_ok(),
+            Part::Ed25519 => {
+                context.is_empty()
+                    && UnparsedPublicKey::new(&ED25519, public_key)
+                        .verify(bytes, signature)
+                        .is_ok()
+            }
+            Part::MlDsa65 => ParsedPublicKey::new(&ML_DSA_65, public_key)
+                .and_then(|pk| PqdsaVerifier::new(&pk))
+                .is_ok_and(|verifier| {
+                    verifier
+                        .verify_with_context(bytes, context, signature)
+                        .is_ok()
+                }),
         }
     }
 }

@@ -2,7 +2,22 @@
 
 touchmark's `Signer`, `Verifier` and `Digest` on `aws-lc-rs` ([ADR h7vc](../../docs/adr/2026-12-09-124425-h7vc-touchmark-hash-chained-signed-records-as-a-library.md)): Ed25519, ML-DSA-65 (FIPS 204), and SHA-512 for a chain's links.
 
-Depends on [`touchmark`](../touchmark/README.md) and `aws-lc-rs` 1.19, without default features, with `aws-lc-sys` and `prebuilt-nasm`. `aws-lc-sys` builds C with `cmake`.
+Depends on [`touchmark`](../touchmark/README.md) and `aws-lc-rs` 1.20 with `aws-lc-sys`, `prebuilt-nasm` and `unstable` for context support. `aws-lc-sys` builds C with `cmake`.
+
+## Interoperability
+
+The Rust API for ML-DSA context strings requires the provider's unstable
+feature. Its bundled FIPS module refuses the nonempty context required by
+RFC 10073. This build uses the non-FIPS AWS-LC backend. Independent audit
+coverage for this context path has not been established. Local seed storage
+is private to this adapter and does not encode an RFC private key.
+Use a new key dedicated to this profile. Keep old pins with archived records.
+
+Run `cargo test --test composite` for both published Appendix E vectors.
+Run `cargo test --test openssl -- --ignored` with an OpenSSL CLI supporting
+ML-DSA-65 and context strings. Set `OPENSSL` to its absolute path if needed.
+The [independent check](tests/openssl.rs) recomputes a one-event link and the
+message representative, checks both parts and rejects the wrong context.
 
 ## Interface
 
