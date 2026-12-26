@@ -27,7 +27,7 @@ fn envelope(key: &HybridKey, events: usize) -> Result<Value> {
     let payload = serde_json::to_vec(&(0..events).map(event).collect::<Vec<_>>())?;
     let message = pae(&payload);
     let mut signatures = Vec::new();
-    for part in Part::BOTH {
+    for part in [Part::Ed25519, Part::MlDsa65] {
         let sig = key
             .sign(part, &message)
             .map_err(|_| "DSSE signing failed")?;
@@ -43,7 +43,7 @@ fn open_envelope(key: &HybridKey, record: &Value) -> Option<Vec<Value>> {
     }
     let payload = B64.decode(record["payload"].as_str()?).ok()?;
     let message = pae(&payload);
-    for (part, entry) in Part::BOTH.into_iter().zip(signatures) {
+    for (part, entry) in [Part::Ed25519, Part::MlDsa65].into_iter().zip(signatures) {
         let sig = B64.decode(entry["sig"].as_str()?).ok()?;
         if !AwsLc.verify(part, &key.export_public_key(part), &message, &sig) {
             return None;
@@ -59,7 +59,7 @@ struct Cost {
 }
 
 fn memory(events: usize, dsse: bool) -> Result<Cost> {
-    let key = HybridKey::from_seeds(&[7; 64])?;
+    let key = HybridKey::from_seeds(&[if dsse { 7 } else { 8 }; 64])?;
     let public = touchmark::encode_public_key(&key);
     let start = Instant::now();
     let record = if dsse {

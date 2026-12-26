@@ -70,7 +70,7 @@ impl<D: Digest> Chain<D> {
     /// {"form": "touchmark-chain-1",
     ///  "events": [{"event": EVENT, "link": HEX}, ...],
     ///  "count": N, "head": HEX,
-    ///  "seal": {"algorithm": "ed25519+ml-dsa-65", "public_key": HEX, "value": HEX}}
+    ///  "seal": {"algorithm": "id-MLDSA65-Ed25519-SHA512", "public_key": HEX, "value": HEX}}
     /// ```
     ///
     /// `head` is the last event's link, or 64 zero bytes when there is none. The seal is [`sign`]'s

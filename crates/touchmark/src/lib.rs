@@ -53,8 +53,8 @@ pub use canonical::{canonical, signed_bytes};
 pub use chain::{check, Chain, ChainError, Checked, Digest, DIGEST_BYTES, FORM};
 pub use error::{Error, Invalid};
 pub use hybrid::{
-    encode_public_key, sign, verify, Part, Signer, SigningFailed, Verifier, ALGORITHM,
-    PUBLIC_KEY_BYTES, SIGNATURE_BYTES,
+    encode_public_key, sign, verify, verify_composite, Part, Signer, SigningFailed, Verifier,
+    ALGORITHM, PUBLIC_KEY_BYTES, SIGNATURE_BYTES,
 };
 
 /// A JSON value, as `serde_json` gives it.

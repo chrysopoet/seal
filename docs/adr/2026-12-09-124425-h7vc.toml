@@ -69,3 +69,13 @@ check = "test crates/touchmark-consumer/tests/chain.rs::a_changed_event_is_refus
 id = "c14"
 text = "On the developer's Mac a record of 100,000 small events is checked in a median of at most 250 ms, appended and sealed in at most 1,000 ms, and takes at most 250 bytes an event"
 check = "command cargo run -q --manifest-path ../../ledgerbook/src/Cargo.toml --bin ledgerbook -- summary --db \"$HOME/.chrysopoet/workspaces/chrysopoet/ledgerbook/ledgerbook.db\" --measurement touchmark-chain-cost --group events-100000 --require-passed --require-median-at-most check_ms=250 && cargo run -q --manifest-path ../../ledgerbook/src/Cargo.toml --bin ledgerbook -- summary --db \"$HOME/.chrysopoet/workspaces/chrysopoet/ledgerbook/ledgerbook.db\" --measurement touchmark-chain-cost --group events-100000 --require-median-at-most append_seal_ms=1000 && cargo run -q --manifest-path ../../ledgerbook/src/Cargo.toml --bin ledgerbook -- summary --db \"$HOME/.chrysopoet/workspaces/chrysopoet/ledgerbook/ledgerbook.db\" --measurement touchmark-chain-cost --group events-100000 --require-median-at-most bytes_per_event=250"
+
+[[claim]]
+id = "c15"
+text = "Both RFC 10073 Appendix E ML-DSA-65 and Ed25519 vectors verify only under their correct contexts."
+check = "test crates/touchmark-aws-lc/tests/composite.rs::both_rfc_10073_vectors_verify"
+
+[[claim]]
+id = "c16"
+text = "The old algorithm identifier is refused without a fallback."
+check = "test crates/touchmark-aws-lc/tests/composite.rs::legacy_algorithm_is_refused_without_fallback"

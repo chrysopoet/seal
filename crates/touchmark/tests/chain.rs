@@ -155,7 +155,7 @@ fn a_changed_seal_count_or_head_is_a_bad_seal() {
         Err(ChainError::Seal(Error::Invalid(Invalid::SignatureLength)))
     );
     let mut stripped = record.clone();
-    stripped["seal"] = json!({"algorithm": "ed25519+ml-dsa-65"});
+    stripped["seal"] = json!({"algorithm": "id-MLDSA65-Ed25519-SHA512"});
     assert_eq!(
         check(&FakeVerifier, DOMAIN, &stripped),
         Err(ChainError::Seal(Error::Malformed {

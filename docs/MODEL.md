@@ -15,9 +15,7 @@ No goal recorded.
 
 ## Plan
 
-### Later
-
-- `chrysopoet/touchmark/standard-form` Whether the seal takes RFC 10073's composite form
+No items recorded.
 
 ## Decisions
 

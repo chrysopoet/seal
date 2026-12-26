@@ -25,12 +25,3 @@ namespace = "chrysopoet/touchmark"
 # --------------------------------------------------------------- next
 
 # --------------------------------------------------------------- later
-
-[[item]]
-id = "chrysopoet/touchmark/standard-form"
-horizon = "later"
-title = "Whether the seal takes RFC 10073's composite form"
-adr = ["chrysopoet/touchmark/h7vc"]
-design = '''
-Not taken now (question Q1, answered in ADR h7vc). Taken by a rewrite of ADR h7vc when a tool other than touchmark must check a seal and an audited library gives the ML-DSA-65 part its context string, which aws-lc-rs 1.19 does not; then the standard's test vectors pass. It changes the signed bytes and the key order, so records sealed before it no longer check, as backwards compatibility is not required before a product is public.
-'''

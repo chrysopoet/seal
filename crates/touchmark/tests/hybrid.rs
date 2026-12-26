@@ -15,11 +15,11 @@ fn the_fakes_keep_the_contract() {
 
 #[test]
 fn the_algorithm_and_the_lengths_are_pinned() {
-    assert_eq!(ALGORITHM, "ed25519+ml-dsa-65");
-    // Ed25519's 32-byte key and 64-byte signature, then ML-DSA-65's 1952 and 3309 (FIPS 204).
+    assert_eq!(ALGORITHM, "id-MLDSA65-Ed25519-SHA512");
+    // ML-DSA-65's 1952-byte key and 3309-byte signature precede Ed25519's 32 and 64.
     assert_eq!(PUBLIC_KEY_BYTES, 32 + 1952);
     assert_eq!(SIGNATURE_BYTES, 64 + 3309);
-    assert_eq!(Part::BOTH, [Part::Ed25519, Part::MlDsa65]);
+    assert_eq!(Part::BOTH, [Part::MlDsa65, Part::Ed25519]);
 }
 
 #[test]
