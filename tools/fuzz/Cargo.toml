@@ -1,0 +1,23 @@
+[package]
+name = "touchmark-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+serde_json = "1"
+touchmark = { path = "../../crates/touchmark" }
+touchmark-testkit = { path = "../../crates/touchmark-testkit" }
+
+[[bin]]
+name = "history"
+path = "src/history.rs"
+test = false
+doc = false
+bench = false

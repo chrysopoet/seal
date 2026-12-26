@@ -1,0 +1,36 @@
+name: History checks
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deterministic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --locked -p touchmark --test generated --test chain_generated
+  history:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@nightly
+      - run: cargo install cargo-fuzz --version 0.13.2 --locked
+      - run: cargo +nightly fuzz run --fuzz-dir tools/fuzz history tools/fuzz/tests/history -- -max_total_time=120 -timeout=5 -max_len=16384
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: history-failure
+          path: tools/fuzz/artifacts/history/
