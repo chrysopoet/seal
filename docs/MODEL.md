@@ -18,7 +18,6 @@ No goal recorded.
 ### Later
 
 - `chrysopoet/touchmark/standard-form` Whether the seal takes RFC 10073's composite form
-- `chrysopoet/touchmark/second-user` A second product signs its records with touchmark
 
 ## Decisions
 
