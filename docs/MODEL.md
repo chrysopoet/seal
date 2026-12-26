@@ -17,14 +17,8 @@ No goal recorded.
 
 ### Later
 
-- `chrysopoet/touchmark/compounder-execution` Verify the history of dispatched operations
-- `chrysopoet/touchmark/action-chain` Link a reviewed change to the actions that produced it
-- `chrysopoet/touchmark/attempt-receipt` Verify which operation and revision produced a reported outcome · after `chrysopoet/touchmark/action-chain`
-- `chrysopoet/touchmark/coverage-fuzz` Coverage-guided fuzzing of the record reader and canonical JSON
-- `chrysopoet/touchmark/profile-evidence` Bind a recommended measurement to conditions and provenance · after `chrysopoet/touchmark/action-chain`
 - `chrysopoet/touchmark/standard-form` Whether the seal takes RFC 10073's composite form
 - `chrysopoet/touchmark/second-user` A second product signs its records with touchmark
-- `chrysopoet/touchmark/grant-evidence` Verify that executed operations match their recorded grants · after `chrysopoet/touchmark/compounder-execution`
 
 ## Decisions
 
