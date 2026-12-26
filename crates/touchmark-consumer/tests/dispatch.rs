@@ -1,0 +1,47 @@
+use serde_json::json;
+use touchmark_aws_lc::HybridKey;
+#[path = "../examples/receipts/mod.rs"]
+mod receipts;
+use receipts::{verify_dispatch, Dispatch, Observer, Outcome};
+
+fn dispatch(observer: Option<&mut Observer>, args: &str, source: &str) -> Dispatch {
+    let event = Dispatch {
+        request: 12,
+        operation: 4,
+        outcome: if args.is_empty() || source.is_empty() {
+            Outcome::Refused
+        } else {
+            Outcome::Completed { receipt: 42 }
+        },
+    };
+    if let Some(observer) = observer {
+        observer.record(event);
+    }
+    event
+}
+
+#[test]
+fn dispatch_history_is_optional_ordered_and_redacted() {
+    let (key, _) = HybridKey::generate().unwrap();
+    let trusted = touchmark::encode_public_key(&key);
+    let mut observer = Observer::default();
+    let expected = [
+        dispatch(None, "", ""),
+        dispatch(None, "--token=SECRET", "/private/source"),
+    ];
+    dispatch(Some(&mut observer), "", "");
+    dispatch(Some(&mut observer), "--token=SECRET", "/private/source");
+    let record = observer.seal(&key).unwrap();
+    assert!(verify_dispatch(&record, &trusted, &expected));
+    assert!(!verify_dispatch(&record, "other", &expected));
+    assert!(!verify_dispatch(&record, &trusted, &expected[1..]));
+    for forbidden in ["--token", "SECRET", "/private", "source", "args"] {
+        assert!(!record.to_string().contains(forbidden));
+    }
+    let mut changed = record.clone();
+    changed["events"][0]["event"]["operation"] = json!(5);
+    assert!(!verify_dispatch(&changed, &trusted, &expected));
+    let mut reordered = record;
+    reordered["events"].as_array_mut().unwrap().swap(0, 1);
+    assert!(!verify_dispatch(&reordered, &trusted, &expected));
+}

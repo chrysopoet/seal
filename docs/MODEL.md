@@ -32,6 +32,8 @@ No goal recorded.
   > **Stage:** incubating.
 - [`chrysopoet/touchmark/zqbg` Compare the cost of verifiable event histories](adr/2026-12-24-201728-zqbg-compare-the-cost-of-verifiable-event-histories.md#decision)
   > Measure append, seal and verification on the same machine and event sets.
+- [`chrysopoet/touchmark/z2ww` Offline receipts for redacted consumer histories](adr/2026-12-26-204954-z2ww-offline-receipts-for-redacted-consumer-histories.md#decision)
+  > Use consumer-owned event types with opaque identifiers and a separate domain for each purpose. Dispatch can run without an observer. The observer sees only the projected event. Compare verified events in order with independently expected…
 
 ## Reference
 

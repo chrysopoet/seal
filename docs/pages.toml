@@ -205,6 +205,48 @@ body = """
 Reports cover both comparison formats at 1,000 and 100,000 events with elapsed time, stored size and equivalent verification outcomes.
 """
 
+[["docs/adr/2026-12-26-204954-z2ww-offline-receipts-for-redacted-consumer-histories.md"]]
+heading = """
+# ADR chrysopoet/touchmark/z2ww: Offline receipts for redacted consumer histories
+"""
+body = """
+
+"""
+
+[["docs/adr/2026-12-26-204954-z2ww-offline-receipts-for-redacted-consumer-histories.md"]]
+heading = """
+## Context
+"""
+body = """
+
+The application needs to check an offline history without disclosing its inputs.
+
+"""
+
+[["docs/adr/2026-12-26-204954-z2ww-offline-receipts-for-redacted-consumer-histories.md"]]
+heading = """
+## Decision
+"""
+body = """
+
+Use consumer-owned event types with opaque identifiers and a separate domain
+for each purpose. Dispatch can run without an observer. The observer sees
+only the projected event. Compare verified events in order with independently
+expected facts and require the public key configured by the reader.
+
+"""
+
+[["docs/adr/2026-12-26-204954-z2ww-offline-receipts-for-redacted-consumer-histories.md"]]
+heading = """
+## Consequences
+"""
+body = """
+
+The caller must supply trustworthy expectations and keep identifier mappings
+private. A matching receipt establishes integrity within that scope. It cannot
+establish that a repair works or that a measurement deserves confidence.
+"""
+
 [["docs/adr/README.md"]]
 heading = """
 # ADRs
