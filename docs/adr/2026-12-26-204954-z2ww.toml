@@ -4,3 +4,8 @@ area = "interfaces"
 id = "c1"
 text = "An optional dispatch observer records only ordered opaque operations and detects changes."
 check = "test crates/touchmark-consumer/tests/dispatch.rs::dispatch_history_is_optional_ordered_and_redacted"
+
+[[claim]]
+id = "c2"
+text = "The approved patch binds graph, seed, opaque inputs, skips and world receipts."
+check = "test crates/touchmark-consumer/tests/dispatch.rs::approved_patch_binds_the_ordered_actions"

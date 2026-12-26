@@ -4,6 +4,43 @@ use touchmark_aws_lc::HybridKey;
 mod receipts;
 use receipts::{verify_dispatch, Dispatch, Observer, Outcome};
 
+#[test]
+fn approved_patch_binds_the_ordered_actions() {
+    use receipts::actions::*;
+    let (key, _) = HybridKey::generate().unwrap();
+    let trusted = touchmark::encode_public_key(&key);
+    let mut review = Review {
+        graph: 42,
+        seed: [1; 32],
+        patch: [2; 32],
+        actions: vec![
+            Action {
+                id: 1,
+                input_ref: 9,
+                world_receipt: Some(3),
+            },
+            Action {
+                id: 2,
+                input_ref: 10,
+                world_receipt: None,
+            },
+        ],
+    };
+    let record = review.record(&key).unwrap();
+    assert!(review.accepts(&record, &trusted));
+    assert_eq!(record["events"][2]["event"]["outcome"], "skipped");
+    review.seed[0] ^= 1;
+    assert!(!review.accepts(&record, &trusted));
+    review.seed[0] ^= 1;
+    review.patch[0] ^= 1;
+    assert!(!review.accepts(&record, &trusted));
+    review.patch[0] ^= 1;
+    review.actions.swap(0, 1);
+    assert!(!review.accepts(&record, &trusted));
+    review.actions.pop();
+    assert!(!review.accepts(&record, &trusted));
+}
+
 fn dispatch(observer: Option<&mut Observer>, args: &str, source: &str) -> Dispatch {
     let event = Dispatch {
         request: 12,
