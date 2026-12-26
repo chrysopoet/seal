@@ -37,3 +37,7 @@ Inspect a solution with `cr8ctl model show adr:ID`. Revise its Decision section 
   > **Stage:** incubating.
 - [`chrysopoet/touchmark/zqbg` Compare the cost of verifiable event histories](adr/2026-12-24-201728-zqbg-compare-the-cost-of-verifiable-event-histories.md#decision)
   > Measure append, seal and verification on the same machine and event sets.
+
+## Reference
+
+- [results/chain-cost.md](<results/chain-cost.md>)
