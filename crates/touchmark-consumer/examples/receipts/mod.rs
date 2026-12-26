@@ -4,6 +4,7 @@ use touchmark::Chain;
 use touchmark_aws_lc::{AwsLc, HybridKey};
 
 pub mod actions;
+pub mod attempt;
 const DISPATCH: &[u8] = b"compounder-dispatch-1\n";
 
 /// Only opaque identifiers cross the observer boundary.

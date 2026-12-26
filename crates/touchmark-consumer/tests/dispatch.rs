@@ -41,6 +41,40 @@ fn approved_patch_binds_the_ordered_actions() {
     assert!(!review.accepts(&record, &trusted));
 }
 
+#[test]
+fn attempt_rejects_omissions_revision_changes_and_replay() {
+    use receipts::attempt::*;
+    let (key, _) = HybridKey::generate().unwrap();
+    let trusted = touchmark::encode_public_key(&key);
+    let refused = Operation {
+        id: 1,
+        parent: None,
+        refused: true,
+        digest: [7; 32],
+    };
+    let completed = Operation {
+        id: 2,
+        parent: Some(1),
+        refused: false,
+        digest: [8; 32],
+    };
+    let mut attempt = Attempt {
+        id: 12,
+        revision: [1; 20],
+        operations: vec![refused, completed],
+    };
+    let record = attempt.record(&key).unwrap();
+    assert!(attempt.accepts(&record, &trusted));
+    attempt.revision = [2; 20];
+    assert!(!attempt.accepts(&record, &trusted));
+    attempt.revision = [1; 20];
+    attempt.operations.push(completed);
+    assert!(!attempt.accepts(&attempt.record(&key).unwrap(), &trusted));
+    attempt.operations = vec![completed];
+    assert!(!attempt.accepts(&record, &trusted));
+    assert!(!attempt.accepts(&attempt.record(&key).unwrap(), &trusted));
+}
+
 fn dispatch(observer: Option<&mut Observer>, args: &str, source: &str) -> Dispatch {
     let event = Dispatch {
         request: 12,
