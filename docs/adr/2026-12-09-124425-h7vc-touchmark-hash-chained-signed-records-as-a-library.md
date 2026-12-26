@@ -29,7 +29,7 @@ Read on 2026-12-09 from each project's documentation and issues, not run here; i
 
 [RFC 10073](https://www.rfc-editor.org/rfc/rfc10073.html) defines the composite public key, signature value and message representative. Appendix E supplies the vectors for both application contexts. OpenSSL checks the components of a freshly sealed fixture independently.
 
-**Not verified:** whether any ML-DSA crate has been audited since mid-2025. No comparison with an alternative has been run.
+The project accepts the non-FIPS AWS-LC backend based on the RFC vectors and independent OpenSSL check. Coverage of the context API by an independent audit remains unverified. The [cost comparison](../results/chain-cost.md) covers the earlier signature format.
 
 ## Decision
 
