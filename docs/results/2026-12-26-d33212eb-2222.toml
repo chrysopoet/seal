@@ -1,0 +1,6 @@
+commit = "d33212ebc7a91cefa8c3122dd514b406cf918ec8"
+date = 2026-12-26
+
+[[result]]
+check = "test crates/touchmark-aws-lc/tests/comparison.rs::the_report_covers_both_sizes_and_all_formats"
+verdict = "pass"

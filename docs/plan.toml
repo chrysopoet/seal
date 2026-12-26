@@ -22,23 +22,7 @@ namespace = "chrysopoet/touchmark"
 
 # ---- goals
 
-[[goal]]
-id = "chrysopoet/touchmark/record-cost"
-title = "Compare the cost of verifiable event histories"
-adr = "chrysopoet/touchmark/zqbg"
-
 # --------------------------------------------------------------- next
-
-[[item]]
-id = "chrysopoet/touchmark/comparison"
-horizon = "next"
-title = "The comparison with a DSSE envelope signed twice and a decern-ledger chain"
-adr = ["chrysopoet/touchmark/h7vc"]
-delivers = ["chrysopoet/touchmark/zqbg/c1"]
-category = "experiment"
-design = '''
-The time to append, seal and check a record of 1,000 and 100,000 events, and the size of a record, recorded with ledgerbook on the same machine. touchmark's own figures are in the measurement `touchmark-chain-cost`, by the spec next to the adapter's example `chain_cost`; this adds the alternatives as cells of it. A claim that does not hold is dropped, not softened.
-'''
 
 # --------------------------------------------------------------- later
 

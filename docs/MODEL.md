@@ -11,14 +11,9 @@ Inspect a solution with `cr8ctl model show adr:ID`. Revise its Decision section 
 
 ## Goals
 
-- **Current** · `chrysopoet/touchmark/record-cost` Compare the cost of verifiable event histories
-  - [ ] `chrysopoet/touchmark/zqbg/c1` Reports cover both comparison formats at 1,000 and 100,000 events with elapsed time, stored size and equivalent verification outcomes.
+No goal recorded.
 
 ## Plan
-
-### Next
-
-- `chrysopoet/touchmark/comparison` The comparison with a DSSE envelope signed twice and a decern-ledger chain · ready
 
 ### Later
 
