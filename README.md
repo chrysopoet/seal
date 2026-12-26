@@ -1,5 +1,14 @@
 # touchmark
 
+The [history checks](.github/workflows/history-fuzz.yml) run deterministic
+generated cases on changes. Weekly and manual runs add two minutes of
+coverage-guided testing. With nightly Rust and cargo-fuzz installed run
+`cargo +nightly fuzz run --fuzz-dir tools/fuzz history tools/fuzz/tests/history -- -max_total_time=120 -timeout=5 -max_len=16384`.
+The isolated fuzz workspace uses test doubles for chain structure and checks
+canonical JSON round trips. Preserve failing inputs as deterministic regressions.
+
+[Compare measured history costs](docs/results/chain-cost.md) for Touchmark, DSSE and decern-ledger.
+
 touchmark appends events to a hash chain and seals it with Ed25519 and ML-DSA-65 together, giving a record that is checked later, offline, with no service: a changed event is found by its index. It is a library for Rust programs.
 
 Part of the [chrysopoet](https://github.com/chrysopoet) family, and its interface may still change. Built: canonical JSON, the hybrid signature and the chain.

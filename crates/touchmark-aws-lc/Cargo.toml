@@ -11,6 +11,10 @@ touchmark = { path = "../touchmark" }
 aws-lc-rs.workspace = true
 
 [dev-dependencies]
+base64 = "0.22"
+decern-crypto = "=0.6.0"
+decern-ledger = "=0.6.0"
+tempfile = "3"
 touchmark-testkit = { path = "../touchmark-testkit" }
 serde_json.workspace = true
 

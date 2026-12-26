@@ -11,25 +11,13 @@ Inspect a solution with `cr8ctl model show adr:ID`. Revise its Decision section 
 
 ## Goals
 
-- **Current** · `chrysopoet/touchmark/record-cost` Compare the cost of verifiable event histories
-  - [ ] `chrysopoet/touchmark/zqbg/c1` Reports cover both comparison formats at 1,000 and 100,000 events with elapsed time, stored size and equivalent verification outcomes.
+No goal recorded.
 
 ## Plan
 
-### Next
-
-- `chrysopoet/touchmark/comparison` The comparison with a DSSE envelope signed twice and a decern-ledger chain · ready
-
 ### Later
 
-- `chrysopoet/touchmark/compounder-execution` Verify the history of dispatched operations
-- `chrysopoet/touchmark/action-chain` Link a reviewed change to the actions that produced it
-- `chrysopoet/touchmark/attempt-receipt` Verify which operation and revision produced a reported outcome · after `chrysopoet/touchmark/action-chain`
-- `chrysopoet/touchmark/coverage-fuzz` Coverage-guided fuzzing of the record reader and canonical JSON
-- `chrysopoet/touchmark/profile-evidence` Bind a recommended measurement to conditions and provenance · after `chrysopoet/touchmark/action-chain`
 - `chrysopoet/touchmark/standard-form` Whether the seal takes RFC 10073's composite form
-- `chrysopoet/touchmark/second-user` A second product signs its records with touchmark
-- `chrysopoet/touchmark/grant-evidence` Verify that executed operations match their recorded grants · after `chrysopoet/touchmark/compounder-execution`
 
 ## Decisions
 
@@ -37,3 +25,9 @@ Inspect a solution with `cr8ctl model show adr:ID`. Revise its Decision section 
   > **Stage:** incubating.
 - [`chrysopoet/touchmark/zqbg` Compare the cost of verifiable event histories](adr/2026-12-24-201728-zqbg-compare-the-cost-of-verifiable-event-histories.md#decision)
   > Measure append, seal and verification on the same machine and event sets.
+- [`chrysopoet/touchmark/z2ww` Offline receipts for redacted consumer histories](adr/2026-12-26-204954-z2ww-offline-receipts-for-redacted-consumer-histories.md#decision)
+  > Use consumer-owned event types with opaque identifiers and a separate domain for each purpose. Dispatch can run without an observer. The observer sees only the projected event. Compare verified events in order with independently expected…
+
+## Reference
+
+- [results/chain-cost.md](<results/chain-cost.md>)

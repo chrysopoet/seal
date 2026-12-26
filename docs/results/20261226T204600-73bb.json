@@ -1,0 +1,992 @@
+{
+  "measurement": "touchmark-chain-cost",
+  "required": null,
+  "summaries": [
+    {
+      "groups": [
+        {
+          "flags": null,
+          "group": "decern-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "none",
+            "count": 3,
+            "max": 1,
+            "median": 1,
+            "min": 1,
+            "unit": "count"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "decern-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "none",
+            "count": 3,
+            "max": 1,
+            "median": 1,
+            "min": 1,
+            "unit": "count"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "dsse-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "none",
+            "count": 3,
+            "max": 1,
+            "median": 1,
+            "min": 1,
+            "unit": "count"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "dsse-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "none",
+            "count": 3,
+            "max": 1,
+            "median": 1,
+            "min": 1,
+            "unit": "count"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "touchmark-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "none",
+            "count": 3,
+            "max": 1,
+            "median": 1,
+            "min": 1,
+            "unit": "count"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "touchmark-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "none",
+            "count": 3,
+            "max": 1,
+            "median": 1,
+            "min": 1,
+            "unit": "count"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        }
+      ],
+      "observation": "verified"
+    },
+    {
+      "groups": [
+        {
+          "flags": null,
+          "group": "decern-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "none",
+            "count": 3,
+            "max": 1,
+            "median": 1,
+            "min": 1,
+            "unit": "count"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "decern-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "none",
+            "count": 3,
+            "max": 1,
+            "median": 1,
+            "min": 1,
+            "unit": "count"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "dsse-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "none",
+            "count": 3,
+            "max": 1,
+            "median": 1,
+            "min": 1,
+            "unit": "count"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "dsse-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "none",
+            "count": 3,
+            "max": 1,
+            "median": 1,
+            "min": 1,
+            "unit": "count"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "touchmark-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "none",
+            "count": 3,
+            "max": 1,
+            "median": 1,
+            "min": 1,
+            "unit": "count"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "touchmark-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "none",
+            "count": 3,
+            "max": 1,
+            "median": 1,
+            "min": 1,
+            "unit": "count"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        }
+      ],
+      "observation": "rejected_change"
+    },
+    {
+      "groups": [
+        {
+          "flags": null,
+          "group": "decern-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 13.298125,
+            "median": 12.360208,
+            "min": 12.108666,
+            "unit": "ms"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "decern-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 1225.388542,
+            "median": 1208.993,
+            "min": 1204.128959,
+            "unit": "ms"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "dsse-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 17.892042,
+            "median": 17.756291,
+            "min": 17.559583,
+            "unit": "ms"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "dsse-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 61.172417,
+            "median": 60.892125,
+            "min": 60.8745,
+            "unit": "ms"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "touchmark-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 20.266084,
+            "median": 20.144417,
+            "min": 19.725917,
+            "unit": "ms"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "touchmark-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 297.86175,
+            "median": 283.510625,
+            "min": 282.418375,
+            "unit": "ms"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        }
+      ],
+      "observation": "append_seal_ms"
+    },
+    {
+      "groups": [
+        {
+          "flags": null,
+          "group": "decern-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 20.967166,
+            "median": 20.590375,
+            "min": 20.57825,
+            "unit": "ms"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "decern-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 2074.876542,
+            "median": 2067.3916249999997,
+            "min": 2041.712375,
+            "unit": "ms"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "dsse-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 0.388958,
+            "median": 0.37675,
+            "min": 0.366667,
+            "unit": "ms"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "dsse-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 31.447207999999996,
+            "median": 31.207541,
+            "min": 30.538125,
+            "unit": "ms"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "touchmark-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 1.25775,
+            "median": 1.230709,
+            "min": 1.201292,
+            "unit": "ms"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "touchmark-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 116.153292,
+            "median": 115.867,
+            "min": 115.518708,
+            "unit": "ms"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        }
+      ],
+      "observation": "check_ms"
+    },
+    {
+      "groups": [
+        {
+          "flags": null,
+          "group": "decern-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 555467,
+            "median": 555467,
+            "min": 555467,
+            "unit": "bytes"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "decern-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 55717755,
+            "median": 55717755,
+            "min": 55717755,
+            "unit": "bytes"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "dsse-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 95465,
+            "median": 95465,
+            "min": 95465,
+            "unit": "bytes"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "dsse-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 9090321,
+            "median": 9090321,
+            "min": 9090321,
+            "unit": "bytes"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "touchmark-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 227115,
+            "median": 227115,
+            "min": 227115,
+            "unit": "bytes"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "touchmark-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 21625260,
+            "median": 21625260,
+            "min": 21625260,
+            "unit": "bytes"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        }
+      ],
+      "observation": "record_bytes"
+    },
+    {
+      "groups": [
+        {
+          "flags": null,
+          "group": "decern-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 555.467,
+            "median": 555.467,
+            "min": 555.467,
+            "unit": "bytes"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "decern-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 557.17755,
+            "median": 557.17755,
+            "min": 557.17755,
+            "unit": "bytes"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "dsse-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 95.465,
+            "median": 95.465,
+            "min": 95.465,
+            "unit": "bytes"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "dsse-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 90.90321,
+            "median": 90.90321,
+            "min": 90.90321,
+            "unit": "bytes"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "touchmark-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 227.115,
+            "median": 227.115,
+            "min": 227.115,
+            "unit": "bytes"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "touchmark-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 216.2526,
+            "median": 216.2526,
+            "min": 216.2526,
+            "unit": "bytes"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        }
+      ],
+      "observation": "bytes_per_event"
+    },
+    {
+      "groups": [
+        {
+          "flags": null,
+          "group": "decern-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 41.65475,
+            "median": 40.814292,
+            "min": 38.25325,
+            "unit": "ms"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "decern-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 3317.728958,
+            "median": 3292.6045,
+            "min": 3292.49225,
+            "unit": "ms"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "dsse-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 26.477041,
+            "median": 26.385665999999997,
+            "min": 26.348542,
+            "unit": "ms"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "dsse-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 148.670792,
+            "median": 147.989333,
+            "min": 147.636583,
+            "unit": "ms"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "touchmark-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 33.322792,
+            "median": 31.358792000000005,
+            "min": 30.556165999999997,
+            "unit": "ms"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "touchmark-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 468.8610000000001,
+            "median": 455.264875,
+            "min": 453.868333,
+            "unit": "ms"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        }
+      ],
+      "observation": "wall_time"
+    },
+    {
+      "groups": [
+        {
+          "flags": {
+            "completed": 3,
+            "total": 3
+          },
+          "group": "decern-1000",
+          "not_completed": 0,
+          "number": null,
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": {
+            "completed": 3,
+            "total": 3
+          },
+          "group": "decern-100000",
+          "not_completed": 0,
+          "number": null,
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": {
+            "completed": 3,
+            "total": 3
+          },
+          "group": "dsse-1000",
+          "not_completed": 0,
+          "number": null,
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": {
+            "completed": 3,
+            "total": 3
+          },
+          "group": "dsse-100000",
+          "not_completed": 0,
+          "number": null,
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": {
+            "completed": 3,
+            "total": 3
+          },
+          "group": "touchmark-1000",
+          "not_completed": 0,
+          "number": null,
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": {
+            "completed": 3,
+            "total": 3
+          },
+          "group": "touchmark-100000",
+          "not_completed": 0,
+          "number": null,
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        }
+      ],
+      "observation": "completed"
+    },
+    {
+      "groups": [
+        {
+          "flags": null,
+          "group": "decern-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 3.96875,
+            "median": 3.953125,
+            "min": 3.953125,
+            "unit": "MiB"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "decern-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 109.625,
+            "median": 109.609375,
+            "min": 109.5625,
+            "unit": "MiB"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "dsse-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 4.78125,
+            "median": 4.78125,
+            "min": 4.78125,
+            "unit": "MiB"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "dsse-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 146.09375,
+            "median": 144.5625,
+            "min": 144.546875,
+            "unit": "MiB"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "touchmark-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 7.84375,
+            "median": 7.828125,
+            "min": 7.8125,
+            "unit": "MiB"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "touchmark-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 433.5625,
+            "median": 432,
+            "min": 424.4375,
+            "unit": "MiB"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        }
+      ],
+      "observation": "peak_memory"
+    },
+    {
+      "groups": [
+        {
+          "flags": null,
+          "group": "decern-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 2.1878433227539062,
+            "median": 1.5784683227539062,
+            "min": 1.5628433227539062,
+            "unit": "MiB"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "decern-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 108.37541198730467,
+            "median": 108.35978698730467,
+            "min": 108.31291198730467,
+            "unit": "MiB"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "dsse-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 2.5784912109375,
+            "median": 2.5628662109375,
+            "min": 2.5628662109375,
+            "unit": "MiB"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "dsse-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 94.90673065185548,
+            "median": 93.37548065185548,
+            "min": 93.35985565185548,
+            "unit": "MiB"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "touchmark-1000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 6.047218322753906,
+            "median": 3.2816162109375,
+            "min": 2.5628662109375,
+            "unit": "MiB"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        },
+        {
+          "flags": null,
+          "group": "touchmark-100000",
+          "not_completed": 0,
+          "number": {
+            "better": "lower",
+            "count": 3,
+            "max": 376.7037658691406,
+            "median": 372.8756408691406,
+            "min": 369.0475158691406,
+            "unit": "MiB"
+          },
+          "predicted": null,
+          "runs": 3,
+          "texts": null
+        }
+      ],
+      "observation": "tree_peak_footprint"
+    }
+  ]
+}

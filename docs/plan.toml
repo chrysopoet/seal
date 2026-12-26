@@ -22,67 +22,9 @@ namespace = "chrysopoet/touchmark"
 
 # ---- goals
 
-[[goal]]
-id = "chrysopoet/touchmark/record-cost"
-title = "Compare the cost of verifiable event histories"
-adr = "chrysopoet/touchmark/zqbg"
-
 # --------------------------------------------------------------- next
 
-[[item]]
-id = "chrysopoet/touchmark/comparison"
-horizon = "next"
-title = "The comparison with a DSSE envelope signed twice and a decern-ledger chain"
-adr = ["chrysopoet/touchmark/h7vc"]
-delivers = ["chrysopoet/touchmark/zqbg/c1"]
-design = '''
-The time to append, seal and check a record of 1,000 and 100,000 events, and the size of a record, recorded with ledgerbook on the same machine. touchmark's own figures are in the measurement `touchmark-chain-cost`, by the spec next to the adapter's example `chain_cost`; this adds the alternatives as cells of it. A claim that does not hold is dropped, not softened.
-'''
-
 # --------------------------------------------------------------- later
-
-[[item]]
-id = "chrysopoet/touchmark/compounder-execution"
-horizon = "later"
-title = "Verify the history of dispatched operations"
-design = '''
-Seal a redacted stream of request IDs, operation IDs, outcomes and receipt references through an optional observer. Verify offline that altered or reordered events fail and that arguments, source and secrets are absent. Exercise this optional adapter with a fixture for the Chrysopoet compounder-execution comparison.
-'''
-
-[[item]]
-id = "chrysopoet/touchmark/action-chain"
-horizon = "later"
-title = "Link a reviewed change to the actions that produced it"
-design = '''
-Record graph identity, redacted inputs, skips and world receipts. Verify the approved patch links to the original seed and detect reordered or missing actions without recording secrets.
-'''
-
-[[item]]
-id = "chrysopoet/touchmark/attempt-receipt"
-horizon = "later"
-title = "Verify which operation and revision produced a reported outcome"
-after = ["chrysopoet/touchmark/action-chain"]
-design = '''
-Bind attempt-local parent IDs, revision, terminal state and observation digests into an offline fixture receipt. Verify an omitted refusal, a swapped revision and a replayed completion are rejected. Keep raw inputs and secret values outside the receipt. Integrity alone does not establish a correct repair.
-'''
-
-[[item]]
-id = "chrysopoet/touchmark/coverage-fuzz"
-horizon = "later"
-title = "Coverage-guided fuzzing of the record reader and canonical JSON"
-adr = ["chrysopoet/touchmark/h7vc"]
-design = '''
-The deterministic fuzz tests run in every cargo test. Coverage-guided fuzzing needs cargo-fuzz and a nightly toolchain, a tool the project does not have: the owner decides whether to install it, and in which test group it runs.
-'''
-
-[[item]]
-id = "chrysopoet/touchmark/profile-evidence"
-horizon = "later"
-title = "Bind a recommended measurement to conditions and provenance"
-after = ["chrysopoet/touchmark/action-chain"]
-design = '''
-Verify local fixture receipts over model identity, runtime, device, context, cache and measured value. Reject substitution of a single condition, expired provenance and a missing source. Distinguish integrity from confidence in the measurement.
-'''
 
 [[item]]
 id = "chrysopoet/touchmark/standard-form"
@@ -91,23 +33,4 @@ title = "Whether the seal takes RFC 10073's composite form"
 adr = ["chrysopoet/touchmark/h7vc"]
 design = '''
 Not taken now (question Q1, answered in ADR h7vc). Taken by a rewrite of ADR h7vc when a tool other than touchmark must check a seal and an audited library gives the ML-DSA-65 part its context string, which aws-lc-rs 1.19 does not; then the standard's test vectors pass. It changes the signed bytes and the key order, so records sealed before it no longer check, as backwards compatibility is not required before a product is public.
-'''
-
-[[item]]
-id = "chrysopoet/touchmark/second-user"
-horizon = "later"
-title = "A second product signs its records with touchmark"
-adr = ["chrysopoet/touchmark/h7vc"]
-design = '''
-Done when its tests use only touchmark's library crates.
-'''
-
-[[item]]
-id = "chrysopoet/touchmark/grant-evidence"
-horizon = "later"
-title = "Verify that executed operations match their recorded grants"
-after = ["chrysopoet/touchmark/compounder-execution"]
-acceptance = "Reject a substituted grant, wrong revision, missing denial or execution after refusal. Accept a valid history and confirm fixtures expose no paths, arguments or secrets."
-design = '''
-Helios priority 2 of 6. Extend touchmark/compounder-execution with policy revision, scoped grant fingerprint and allow or deny outcome from ampoule/effect-grants. Correlate with execution receipts offline using opaque identifiers.
 '''

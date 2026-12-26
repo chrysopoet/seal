@@ -1,5 +1,6 @@
 area = "quality"
 
 [[claim]]
+check = "test crates/touchmark-aws-lc/tests/comparison.rs::the_report_covers_both_sizes_and_all_formats"
 id = "c1"
 text = "Reports cover both comparison formats at 1,000 and 100,000 events with elapsed time, stored size and equivalent verification outcomes."
