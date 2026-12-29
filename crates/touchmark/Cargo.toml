@@ -4,6 +4,8 @@ description = "Signed records: a hash chain of events sealed with Ed25519 and ML
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
 publish.workspace = true
 
 [dependencies]

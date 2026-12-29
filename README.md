@@ -1,5 +1,7 @@
 # touchmark
 
+Hash-chained Ed25519 + ML-DSA-65 signed audit records for Rust libraries.
+
 The [history checks](.github/workflows/history-fuzz.yml) run deterministic
 generated cases on changes. Weekly and manual runs add two minutes of
 coverage-guided testing. With nightly Rust and cargo-fuzz installed run
@@ -100,3 +102,5 @@ Run `cargo run -p touchmark-consumer --example record` to save a disposable reco
 - **Crates:** each crate in [`crates/`](crates/) has its own README, starting with [`touchmark`](crates/touchmark/README.md).
 
 ## License
+
+Dual-licensed under MIT or Apache-2.0. See [LICENSE-MIT](LICENSE-MIT) and [LICENSE-APACHE](LICENSE-APACHE).
