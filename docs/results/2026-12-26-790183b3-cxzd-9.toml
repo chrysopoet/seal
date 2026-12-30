@@ -1,0 +1,5 @@
+date = "2026-12-26"
+rev = "790183b33339073769d9952a154e6022e73a0a44"
+claim = "chrysopoet/touchmark/h7vc/c9"
+check = "test crates/touchmark-aws-lc/tests/chain.rs::the_links_of_a_small_chain_are_pinned"
+status = "pass"
