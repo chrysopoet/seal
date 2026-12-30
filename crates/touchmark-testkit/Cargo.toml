@@ -9,5 +9,5 @@ repository.workspace = true
 publish.workspace = true
 
 [dependencies]
-touchmark = { path = "../touchmark" }
+touchmark = { version = "0.1.0", path = "../touchmark" }
 serde_json.workspace = true
