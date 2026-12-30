@@ -1,0 +1,5 @@
+date = "2026-12-26"
+rev = "790183b33339073769d9952a154e6022e73a0a44"
+claim = "chrysopoet/touchmark/h7vc/c5"
+check = "test crates/touchmark-consumer/tests/architecture.rs::every_crate_depends_only_on_its_allowed_crates"
+status = "pass"
