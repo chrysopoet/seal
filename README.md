@@ -2,20 +2,11 @@
 
 Hash-chained Ed25519 + ML-DSA-65 signed audit records for Rust libraries.
 
-The [history checks](.github/workflows/history-fuzz.yml) run deterministic
-generated cases on changes. Weekly and manual runs add two minutes of
-coverage-guided testing. With nightly Rust and cargo-fuzz installed run
-`cargo +nightly fuzz run --fuzz-dir tools/fuzz history tools/fuzz/tests/history -- -max_total_time=120 -timeout=5 -max_len=16384`.
-The isolated fuzz workspace uses test doubles for chain structure and checks
-canonical JSON round trips. Preserve failing inputs as deterministic regressions.
-
-[Compare pre-migration history costs](docs/results/chain-cost.md) for Touchmark, DSSE and decern-ledger.
-
 touchmark appends events to a hash chain and seals it with Ed25519 and ML-DSA-65 together, giving a record that is checked later, offline, with no service: a changed event is found by its index. It is a library for Rust programs.
 
 The default signature is now [RFC 10073](crates/touchmark/README.md). Generate fresh keys and distribute new trust pins. Verify archived signatures with the previous release and its trusted keys. The [adapter guide](crates/touchmark-aws-lc/README.md) covers interoperability and library requirements.
 
-Stage: incubating.
+Stage: public.
 
 ## Why touchmark
 
@@ -40,16 +31,12 @@ You need:
 - Rust 1.89 or newer.
 - `cmake`, because the adapter builds the `aws-lc` C library.
 
-Get the product and use it from your program's `Cargo.toml`, with the clone as a path dependency:
-
-```sh
-git clone https://github.com/chrysopoet/touchmark
-```
+Add touchmark to your program's `Cargo.toml` using a pinned Git tag:
 
 ```toml
 [dependencies]
-touchmark = { path = "../touchmark/crates/touchmark" }
-touchmark-aws-lc = { path = "../touchmark/crates/touchmark-aws-lc" }
+touchmark = { git = "https://github.com/chrysopoet/touchmark", tag = "v0.1.0" }
+touchmark-aws-lc = { git = "https://github.com/chrysopoet/touchmark", tag = "v0.1.0" }
 serde_json = "1"
 ```
 
@@ -96,6 +83,9 @@ changed record refused: the chain is broken at event 1
 ## Explore further
 
 Run `cargo run -p touchmark-consumer --example record` to save a disposable record and verify it in a second process. The [consumer guide](crates/touchmark-consumer/README.md) covers accepted events, safe diagnostics and memory use.
+
+- **History fuzzing:** the [history checks](.github/workflows/history-fuzz.yml) run deterministic generated cases on changes, with weekly coverage-guided runs via `cargo +nightly fuzz run --fuzz-dir tools/fuzz history tools/fuzz/tests/history -- -max_total_time=120 -timeout=5 -max_len=16384`.
+- **Benchmarks:** [pre-migration history costs](docs/results/chain-cost.md) comparing Touchmark, DSSE and decern-ledger.
 
 - **The API:** `cargo doc --workspace --no-deps --open` in the clone builds the reference from the code. The core's page starts with what touchmark is for and how to start.
 - **Decisions:** the design is in [`docs/adr/`](docs/adr/), starting with [ADR h7vc](docs/adr/2026-12-09-124425-h7vc-touchmark-hash-chained-signed-records-as-a-library.md).
