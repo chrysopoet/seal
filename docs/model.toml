@@ -2,10 +2,3 @@ version = 1
 project = "touchmark"
 product_type = "workspace"
 github = "chrysopoet/touchmark"
-managed_pages = true
-
-[types]
-
-[records]
-
-[outbox]
