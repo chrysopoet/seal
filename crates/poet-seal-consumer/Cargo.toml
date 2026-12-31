@@ -1,0 +1,16 @@
+[package]
+name = "poet-seal-consumer"
+description = "A stand-in for a product that depends on poet-seal. Its tests use the library crates alone, to prove that they are enough."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+
+[dev-dependencies]
+poet-seal = { path = "../poet-seal" }
+poet-seal-aws-lc = { path = "../poet-seal-aws-lc" }
+serde_json.workspace = true

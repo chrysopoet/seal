@@ -1,18 +1,18 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/touchmark",
-    "crates/touchmark-aws-lc",
-    "crates/touchmark-testkit",
-    "crates/touchmark-consumer",
+    "crates/poet-seal",
+    "crates/poet-seal-aws-lc",
+    "crates/poet-seal-testkit",
+    "crates/poet-seal-consumer",
 ]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.89"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/chrysopoet/touchmark"
+repository = "https://github.com/chrysopoet/seal"
 publish = true
 
 [workspace.dependencies]

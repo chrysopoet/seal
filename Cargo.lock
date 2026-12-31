@@ -375,6 +375,46 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
 
 [[package]]
+name = "poet-seal"
+version = "0.2.0"
+dependencies = [
+ "poet-seal-aws-lc",
+ "poet-seal-testkit",
+ "serde_json",
+]
+
+[[package]]
+name = "poet-seal-aws-lc"
+version = "0.2.0"
+dependencies = [
+ "aws-lc-rs",
+ "base64",
+ "decern-crypto",
+ "decern-ledger",
+ "poet-seal",
+ "poet-seal-testkit",
+ "serde_json",
+ "tempfile",
+]
+
+[[package]]
+name = "poet-seal-consumer"
+version = "0.2.0"
+dependencies = [
+ "poet-seal",
+ "poet-seal-aws-lc",
+ "serde_json",
+]
+
+[[package]]
+name = "poet-seal-testkit"
+version = "0.2.0"
+dependencies = [
+ "poet-seal",
+ "serde_json",
+]
+
+[[package]]
 name = "poly1305"
 version = "0.9.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -567,46 +607,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 3.0.10",
-]
-
-[[package]]
-name = "touchmark"
-version = "0.1.0"
-dependencies = [
- "serde_json",
- "touchmark-aws-lc",
- "touchmark-testkit",
-]
-
-[[package]]
-name = "touchmark-aws-lc"
-version = "0.1.0"
-dependencies = [
- "aws-lc-rs",
- "base64",
- "decern-crypto",
- "decern-ledger",
- "serde_json",
- "tempfile",
- "touchmark",
- "touchmark-testkit",
-]
-
-[[package]]
-name = "touchmark-consumer"
-version = "0.1.0"
-dependencies = [
- "serde_json",
- "touchmark",
- "touchmark-aws-lc",
-]
-
-[[package]]
-name = "touchmark-testkit"
-version = "0.1.0"
-dependencies = [
- "serde_json",
- "touchmark",
 ]
 
 [[package]]

@@ -1,8 +1,8 @@
 #![no_main]
 
 use libfuzzer_sys::fuzz_target;
-use touchmark::{canonical, check, Chain, Json};
-use touchmark_testkit::{FakeKey, FakeVerifier};
+use poet_seal::{canonical, check, Chain, Json};
+use poet_seal_testkit::{FakeKey, FakeVerifier};
 
 const DOMAIN: &[u8] = b"history-fuzz-1\n";
 

@@ -1,0 +1,16 @@
+[package]
+name = "poet-seal"
+description = "Signed records: a hash chain of events sealed with Ed25519 and ML-DSA-65 together, canonical JSON, and the check that finds a changed event by its index, behind ports."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+
+[dev-dependencies]
+poet-seal-aws-lc = { path = "../poet-seal-aws-lc" }
+poet-seal-testkit = { path = "../poet-seal-testkit" }

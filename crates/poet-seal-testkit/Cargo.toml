@@ -1,0 +1,13 @@
+[package]
+name = "poet-seal-testkit"
+description = "Test support for poet-seal: fixed seeds, a fake key that fails on demand, a fake digest, the contracts every Signer, Verifier and Digest passes, and generated changes of records."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+poet-seal = { version = "0.2.0", path = "../poet-seal" }
+serde_json.workspace = true

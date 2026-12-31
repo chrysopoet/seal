@@ -17,7 +17,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
-      - run: cargo test --locked -p touchmark --test generated --test chain_generated
+      - run: cargo test --locked -p poet-seal --test generated --test chain_generated
   history:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest

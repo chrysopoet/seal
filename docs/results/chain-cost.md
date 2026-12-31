@@ -1,7 +1,7 @@
 # Verified histories on 26 December 2026
 
 Ledgerbook batch `20261226T204600-73bb` at `01428d5` on one Apple Silicon Mac.
-[Methods and controls](../../crates/touchmark-aws-lc/measurements/chain-cost/README.md).
+[Methods and controls](../../crates/poet-seal-aws-lc/measurements/chain-cost/README.md).
 Each of the 18 recorded trials accepted its original history and rejected
 a changed first host. Three interleaved runs per cell followed one warm-up.
 Times are medians in milliseconds with observed ranges. Sizes were constant.

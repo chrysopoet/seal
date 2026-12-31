@@ -1,4 +1,4 @@
-namespace = "chrysopoet/touchmark"
+namespace = "chrysopoet/seal"
 
 # What is left to do. Work, not decisions and not current state: the decisions are in docs/adr/,
 # what is built is in the README.

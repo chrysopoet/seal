@@ -1,14 +1,16 @@
-# touchmark
+# Chrysopoet Seal (`poet-seal`)
+
+<img src="docs/emblem.svg" alt="Chrysopoet Seal emblem" width="72" height="72">
 
 Hash-chained Ed25519 + ML-DSA-65 signed audit records for Rust libraries.
 
-touchmark appends events to a hash chain and seals it with Ed25519 and ML-DSA-65 together, giving a record that is checked later, offline, with no service: a changed event is found by its index. It is a library for Rust programs.
+`poet-seal` appends events to a hash chain and seals it with Ed25519 and ML-DSA-65 together ([RFC 10073](crates/poet-seal/README.md)), giving a record that is checked later, offline, with no service: a changed event is found by its index. See the [adapter guide](crates/poet-seal-aws-lc/README.md) for interoperability and library requirements.
 
-The default signature is now [RFC 10073](crates/touchmark/README.md). Generate fresh keys and distribute new trust pins. Verify archived signatures with the previous release and its trusted keys. The [adapter guide](crates/touchmark-aws-lc/README.md) covers interoperability and library requirements.
+Track: Foundation crate (Rust library). Looking for ready-to-use local AI tools? Start with [chrysopoet/poet](https://github.com/chrysopoet/poet) (`brew install chrysopoet/tap/poet`).
 
 Stage: public.
 
-## Why touchmark
+## Why poet-seal
 
 - **A changed event is found by its index.** Each event is linked to the one before by a SHA-512 digest, so a changed, removed, moved or added event fails the check at the first event that differs.
 - **A seal holds only when both algorithms verify.** Ed25519 and ML-DSA-65 sign the same bytes, and a check fails if either part fails.
@@ -18,9 +20,9 @@ Stage: public.
 
 ### How it works
 
-A chain links each event to the one before: an event's link is the SHA-512 digest of the previous link and the event in canonical JSON. The seal is a hybrid signature of the number of events and the last link, over a domain line the caller chooses. The rules live in the [core](crates/touchmark/README.md), behind one port per algorithm, and a check tests the record's parts, the seal, then each link in order.
+A chain links each event to the one before: an event's link is the SHA-512 digest of the previous link and the event in canonical JSON. The seal is a hybrid signature of the number of events and the last link, over a domain line the caller chooses. The rules live in the [core](crates/poet-seal/README.md), behind one port per algorithm, and a check tests the record's parts, the seal, then each link in order.
 
-The ports are implemented by an adapter on the AWS-LC cryptography library ([adapter](crates/touchmark-aws-lc/README.md)), which also makes the keys. Another library or algorithm is another adapter, and the core does not change.
+The ports are implemented by an adapter on the AWS-LC cryptography library ([adapter](crates/poet-seal-aws-lc/README.md)), which also makes the keys. Another library or algorithm is another adapter, and the core does not change.
 
 ## Quick start
 
@@ -31,12 +33,12 @@ You need:
 - Rust 1.89 or newer.
 - `cmake`, because the adapter builds the `aws-lc` C library.
 
-Add touchmark to your program's `Cargo.toml` using a pinned Git tag:
+Add `poet-seal` to your program's `Cargo.toml` using a pinned Git tag:
 
 ```toml
 [dependencies]
-touchmark = { git = "https://github.com/chrysopoet/touchmark", tag = "v0.1.0" }
-touchmark-aws-lc = { git = "https://github.com/chrysopoet/touchmark", tag = "v0.1.0" }
+poet-seal = { git = "https://github.com/chrysopoet/seal", tag = "v0.2.0" }
+poet-seal-aws-lc = { git = "https://github.com/chrysopoet/seal", tag = "v0.2.0" }
 serde_json = "1"
 ```
 
@@ -46,8 +48,8 @@ A small program that makes a key, appends three events, seals the chain, checks 
 
 ```rust
 use serde_json::json;
-use touchmark::{Chain, ChainError};
-use touchmark_aws_lc::{AwsLc, HybridKey};
+use poet_seal::{Chain, ChainError};
+use poet_seal_aws_lc::{AwsLc, HybridKey};
 
 // The domain line names what is sealed and the version of its form.
 const DOMAIN: &[u8] = b"example-log-1\n";
@@ -61,12 +63,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     chain.append(json!({"event": "stopped", "exit": 0}))?;
     let mut record = chain.seal(&key, DOMAIN)?;
 
-    let checked = touchmark::check(&AwsLc, DOMAIN, &record)?;
-    assert_eq!(checked.public_key, touchmark::encode_public_key(&key));
+    let checked = poet_seal::check(&AwsLc, DOMAIN, &record)?;
+    assert_eq!(checked.public_key, poet_seal::encode_public_key(&key));
     println!("record checks: {} events", checked.events.len());
 
     record["events"][1]["event"]["path"] = json!("secrets.txt");
-    let error = touchmark::check(&AwsLc, DOMAIN, &record).unwrap_err();
+    let error = poet_seal::check(&AwsLc, DOMAIN, &record).unwrap_err();
     assert_eq!(error, ChainError::Broken { index: 1 });
     println!("changed record refused: {error}");
     Ok(())
@@ -82,14 +84,13 @@ changed record refused: the chain is broken at event 1
 
 ## Explore further
 
-Run `cargo run -p touchmark-consumer --example record` to save a disposable record and verify it in a second process. The [consumer guide](crates/touchmark-consumer/README.md) covers accepted events, safe diagnostics and memory use.
+Run `cargo run -p poet-seal-consumer --example record` to save a disposable record and verify it in a second process. The [consumer guide](crates/poet-seal-consumer/README.md) covers accepted events, safe diagnostics and memory use.
 
 - **History fuzzing:** the [history checks](.github/workflows/history-fuzz.yml) run deterministic generated cases on changes, with weekly coverage-guided runs via `cargo +nightly fuzz run --fuzz-dir tools/fuzz history tools/fuzz/tests/history -- -max_total_time=120 -timeout=5 -max_len=16384`.
-- **Benchmarks:** [pre-migration history costs](docs/results/chain-cost.md) comparing Touchmark, DSSE and decern-ledger.
-
-- **The API:** `cargo doc --workspace --no-deps --open` in the clone builds the reference from the code. The core's page starts with what touchmark is for and how to start.
+- **Benchmarks:** [pre-migration history costs](docs/results/chain-cost.md) comparing `poet-seal` (formerly Touchmark), DSSE and decern-ledger.
+- **The API:** `cargo doc --workspace --no-deps --open` in the clone builds the reference from the code.
 - **Decisions:** the design is in [`docs/adr/`](docs/adr/), starting with [signed-chains](docs/adr/signed-chains.md).
-- **Crates:** each crate in [`crates/`](crates/) has its own README, starting with [`touchmark`](crates/touchmark/README.md).
+- **Crates:** each crate in [`crates/`](crates/) has its own README, starting with [`poet-seal`](crates/poet-seal/README.md).
 
 ## License
 

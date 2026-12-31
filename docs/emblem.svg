@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Chrysopoet Seal emblem">
+  <rect width="128" height="128" rx="24" fill="#121318"/>
+  <path d="M46 88 L36 116 L50 108 L58 118 L64 94 L70 118 L78 108 L92 116 L82 88 Z" fill="#9E7B23"/>
+  <path d="M64 16 L71 21 L80 19 L85 26 L94 27 L97 35 L105 39 L105 48 L111 55 L108 64 L111 73 L105 80 L105 89 L97 93 L94 101 L85 102 L80 109 L71 107 L64 112 L57 107 L48 109 L43 102 L34 101 L31 93 L23 89 L23 80 L17 73 L20 64 L17 55 L23 48 L23 39 L31 35 L34 27 L43 26 L48 19 L57 21 Z" fill="#C9A23F" stroke="#F0D47E" stroke-width="2"/>
+  <circle cx="64" cy="64" r="36" fill="#171820" stroke="#E5C158" stroke-width="3"/>
+  <circle cx="64" cy="64" r="29" fill="none" stroke="#9E7B23" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <path d="M64 42 L80 51 L80 68 C80 78 72 84 64 88 C56 84 48 78 48 68 L48 51 Z" fill="none" stroke="#F0D47E" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M56 64 L62 70 L73 57" fill="none" stroke="#E5C158" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
