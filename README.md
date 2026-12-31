@@ -1,6 +1,6 @@
-# Chrysopoet Seal (`poet-seal`)
+![seal — Leave a signed trail through every change.](docs/banner.png)
 
-<img src="docs/emblem.svg" alt="Chrysopoet Seal emblem" width="72" height="72">
+# Chrysopoet Seal (`poet-seal`)
 
 Hash-chained Ed25519 + ML-DSA-65 signed audit records for Rust libraries.
 
