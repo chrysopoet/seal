@@ -1,5 +1,5 @@
 date = "2026-12-26"
 rev = "24083fda87c29963e16355d1b1edd483a0206ec7"
-claim = "chrysopoet/touchmark/z2ww/c3"
+claim = "chrysopoet/touchmark/offline-receipts/c3"
 check = "test crates/touchmark-consumer/tests/dispatch.rs::attempt_rejects_omissions_revision_changes_and_replay"
 status = "pass"

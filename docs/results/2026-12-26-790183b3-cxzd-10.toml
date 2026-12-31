@@ -1,5 +1,5 @@
 date = "2026-12-26"
 rev = "790183b33339073769d9952a154e6022e73a0a44"
-claim = "chrysopoet/touchmark/h7vc/c10"
+claim = "chrysopoet/touchmark/signed-chains/c10"
 check = "test crates/touchmark/tests/chain_generated.rs::fuzz_a_record_with_changed_text_never_panics_and_checks_only_as_sealed"
 status = "pass"

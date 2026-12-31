@@ -1,5 +1,0 @@
-date = "2026-12-14"
-rev = "71c457248f1b83c02a845587ddf1fde3186fb244"
-claim = "chrysopoet/touchmark/h7vc/c9"
-check = "test crates/touchmark-aws-lc/tests/chain.rs::the_links_of_a_small_chain_are_pinned"
-status = "pass"

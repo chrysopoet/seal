@@ -1,5 +1,5 @@
 date = "2026-12-26"
 rev = "d33212ebc7a91cefa8c3122dd514b406cf918ec8"
-claim = "chrysopoet/touchmark/zqbg/c1"
+claim = "chrysopoet/touchmark/signed-chains/c17"
 check = "test crates/touchmark-aws-lc/tests/comparison.rs::the_report_covers_both_sizes_and_all_formats"
 status = "pass"

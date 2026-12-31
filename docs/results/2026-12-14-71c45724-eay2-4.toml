@@ -1,5 +1,0 @@
-date = "2026-12-14"
-rev = "71c457248f1b83c02a845587ddf1fde3186fb244"
-claim = "chrysopoet/touchmark/h7vc/c4"
-check = "test crates/touchmark/tests/generated.rs::canonical_bytes_read_back_as_the_same_value_and_do_not_depend_on_the_text"
-status = "pass"
