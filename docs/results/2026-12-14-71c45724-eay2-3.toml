@@ -1,5 +1,0 @@
-date = "2026-12-14"
-rev = "71c457248f1b83c02a845587ddf1fde3186fb244"
-claim = "chrysopoet/touchmark/h7vc/c3"
-check = "test crates/touchmark/tests/hybrid.rs::the_signed_bytes_of_a_small_document_are_pinned"
-status = "pass"

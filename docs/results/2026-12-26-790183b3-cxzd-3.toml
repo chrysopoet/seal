@@ -1,5 +1,5 @@
 date = "2026-12-26"
 rev = "790183b33339073769d9952a154e6022e73a0a44"
-claim = "chrysopoet/touchmark/h7vc/c3"
+claim = "chrysopoet/touchmark/signed-chains/c3"
 check = "test crates/touchmark/tests/hybrid.rs::the_signed_bytes_of_a_small_document_are_pinned"
 status = "pass"

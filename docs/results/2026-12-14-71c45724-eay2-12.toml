@@ -1,5 +1,0 @@
-date = "2026-12-14"
-rev = "71c457248f1b83c02a845587ddf1fde3186fb244"
-claim = "chrysopoet/touchmark/h7vc/c12"
-check = "test crates/touchmark/tests/chain.rs::a_seal_is_never_a_signature_of_a_document_nor_the_other_way_round"
-status = "pass"

@@ -1,5 +1,5 @@
 date = "2026-12-14"
 rev = "71c457248f1b83c02a845587ddf1fde3186fb244"
-claim = "chrysopoet/touchmark/h7vc/c14"
+claim = "chrysopoet/touchmark/signed-chains/c14"
 check = "command cargo run -q --manifest-path ../../ledgerbook/src/Cargo.toml --bin ledgerbook -- summary --db \"$HOME/.chrysopoet/workspaces/chrysopoet/ledgerbook/ledgerbook.db\" --measurement touchmark-chain-cost --group events-100000 --require-passed --require-median-at-most check_ms=250 && cargo run -q --manifest-path ../../ledgerbook/src/Cargo.toml --bin ledgerbook -- summary --db \"$HOME/.chrysopoet/workspaces/chrysopoet/ledgerbook/ledgerbook.db\" --measurement touchmark-chain-cost --group events-100000 --require-median-at-most append_seal_ms=1000 && cargo run -q --manifest-path ../../ledgerbook/src/Cargo.toml --bin ledgerbook -- summary --db \"$HOME/.chrysopoet/workspaces/chrysopoet/ledgerbook/ledgerbook.db\" --measurement touchmark-chain-cost --group events-100000 --require-median-at-most bytes_per_event=250"
 status = "pass"
