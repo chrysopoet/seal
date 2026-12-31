@@ -1,5 +1,0 @@
-date = "2026-12-26"
-rev = "790183b33339073769d9952a154e6022e73a0a44"
-claim = "chrysopoet/touchmark/signed-chains/c11"
-check = "test crates/touchmark/tests/chain_generated.rs::fuzz_a_record_changed_anywhere_checks_only_with_the_same_events_and_key"
-status = "pass"

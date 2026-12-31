@@ -1,5 +1,0 @@
-date = "2026-12-26"
-rev = "24083fda87c29963e16355d1b1edd483a0206ec7"
-claim = "chrysopoet/touchmark/offline-receipts/c1"
-check = "test crates/touchmark-consumer/tests/dispatch.rs::dispatch_history_is_optional_ordered_and_redacted"
-status = "pass"

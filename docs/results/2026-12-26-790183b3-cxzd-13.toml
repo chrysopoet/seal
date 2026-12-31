@@ -1,5 +1,0 @@
-date = "2026-12-26"
-rev = "790183b33339073769d9952a154e6022e73a0a44"
-claim = "chrysopoet/touchmark/signed-chains/c13"
-check = "test crates/touchmark-consumer/tests/chain.rs::a_changed_event_is_refused_at_its_index"
-status = "pass"
