@@ -1,27 +1,16 @@
 namespace = "chrysopoet/seal"
 
-# What is left to do. Work, not decisions and not current state: the decisions are in docs/adr/,
-# what is built is in the README.
-#
-# One [[item]] for each piece of work. An item is removed when its work is done, and version
-# control keeps the history. A tool checks this file:
-#   - ids are unique, and `after`, `blocked_by`, `adr` and `delivers` name things that exist;
-#   - `after` has no cycle, and the items of horizon "next" are listed in an order `after` allows;
-#   - a `blocked_by` question is still open; once it is answered the blocker is removed;
-#   - a `delivers` claim has no check yet; once it has one, the delivery is removed, and an item
-#     with no delivery left and no other work is done and removed;
-#   - every claim that has no check is delivered by some item;
-#   - `adr` does not repeat an ADR that `delivers` already names.
-#
-# horizon  "next": the order of work now.  "later": designed, not started. A later item becomes an
-#          ADR (and then work) when the owner starts it.
-# after    ids of items that come first.
-# blocked_by  ids of open questions (docs/questions.toml) that stop the item.
-# adr      ids of the ADRs the item concerns, other than those of the claims it delivers.
-# delivers "<adr id>/<claim id>" of the claims the item gives a check.
+# ---- next
 
-# ---- goals
+[[item]]
+id = "chrysopoet/seal/hw-crypto-simd-verification"
+horizon = "next"
+title = "Verify hardware crypto and SIMD acceleration parity versus scalar fallbacks in seal"
+depends_on = ["materith/cpu/autovec-vs-simd-parity"]
+category = "experiment"
+design = "Grounded on materith/cpu/autovec-vs-simd-parity, measure poet-seal hybrid post-quantum/classical hashing and AEAD paths on Apple Silicon ARMv9 (AES/SHA2/SHA3/NEON) against pure-scalar controls with bit-exact test-vector parity and pinned disassembly confirmation that hardware crypto instructions actually emit. Controls: scalar reference, default release build, and cross-arch Linux container parity. Output: archived poet-eval batch and v2 finding in docs/model.toml."
+acceptance = "All cryptographic test vectors match bit-for-bit across scalar and accelerated paths, disassembly confirms active ISA utilization without introducing timing-leak regressions, and a verified v2 finding passes cr8work model check and cr8work graph check."
 
-# --------------------------------------------------------------- next
+# ---- later
 
-# --------------------------------------------------------------- later
+# ---- inbox
