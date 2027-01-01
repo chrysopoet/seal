@@ -1,4 +1,7 @@
 //! Independent verification of a poet-seal seal with OpenSSL's two signature implementations.
+mod common;
+
+use common::hex_decode;
 use poet_seal_aws_lc::{AwsLc, HybridKey};
 use serde_json::json;
 use std::{fs, path::Path, process::Command};
@@ -7,13 +10,6 @@ fn openssl(dir: &Path) -> Command {
     let mut cmd = Command::new(std::env::var_os("OPENSSL").unwrap_or_else(|| "openssl".into()));
     cmd.current_dir(dir);
     cmd
-}
-
-fn decode(text: &str) -> Vec<u8> {
-    (0..text.len())
-        .step_by(2)
-        .map(|i| u8::from_str_radix(&text[i..i + 2], 16).unwrap())
-        .collect()
 }
 
 #[test]
@@ -25,8 +21,8 @@ fn openssl_verifies_both_parts_of_a_seal() {
     let record = chain.seal(&key, b"independent-1\n").unwrap();
     let seal = &record["seal"];
     assert_eq!(seal["algorithm"], "id-MLDSA65-Ed25519-SHA512");
-    let public = decode(seal["public_key"].as_str().unwrap());
-    let sig = decode(seal["value"].as_str().unwrap());
+    let public = hex_decode(seal["public_key"].as_str().unwrap());
+    let sig = hex_decode(seal["value"].as_str().unwrap());
     let tmp = tempfile::tempdir().unwrap();
     let dir = tmp.path();
     // Independently encode the known single-event fixture and hash the link and signed message.
@@ -69,7 +65,7 @@ fn openssl_verifies_both_parts_of_a_seal() {
     ] {
         fs::write(
             dir.join("key.der"),
-            [decode(header).as_slice(), pk].concat(),
+            [hex_decode(header).as_slice(), pk].concat(),
         )
         .unwrap();
         fs::write(dir.join("signature"), signature).unwrap();

@@ -5,8 +5,11 @@
 //! - RFC 10073 Appendix E `id-MLDSA65-Ed25519-SHA512` composite vectors and bit-flip rejections
 //! - NIST SP 800-38D AES-256-GCM test cases 14 and 16 against a pure-scalar AES-256-GCM reference
 
+mod common;
+
 use aws_lc_rs::aead::{Aad, LessSafeKey, Nonce, UnboundKey, AES_256_GCM};
 use base64::{engine::general_purpose::STANDARD, Engine};
+use common::hex_decode;
 use poet_seal::{verify_composite, Chain, Digest, Part, Signer, Verifier, DIGEST_BYTES};
 use poet_seal_aws_lc::{AwsLc, HybridKey};
 use serde_json::{json, Value};
@@ -327,14 +330,6 @@ fn scalar_aes256_gcm_seal(
         tag[i] = g[i] ^ s_j0[i];
     }
     (ct, tag)
-}
-
-fn hex_decode(hex: &str) -> Vec<u8> {
-    assert_eq!(hex.len() % 2, 0);
-    (0..hex.len())
-        .step_by(2)
-        .map(|i| u8::from_str_radix(&hex[i..i + 2], 16).unwrap())
-        .collect()
 }
 
 #[test]

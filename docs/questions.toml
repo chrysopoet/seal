@@ -1,22 +1,13 @@
-# Questions, open and answered. Each is about one ADR (`adr`) or one plan item (`item`). An answered
-# entry has a date and says where the answer is recorded (`answer_in`).
-
 [[question]]
 id = "Q1"
-adr = "chrysopoet/seal/signed-chains"
-state = "answered"
-answered = 2026-12-14
-answer_in = "chrysopoet/seal/signed-chains"
-text = '''
+text = """
 **Whether the seal takes RFC 10073's composite form** (plan item `standard-form`). The owner decides after it is read. (From ADR signed-chains.)
-'''
+"""
+answer = "Adopted RFC 10073 composite form (id-MLDSA65-Ed25519-SHA512) without legacy fallback (chrysopoet/seal/signed-chains, 2026-12-14)."
 
 [[question]]
 id = "Q2"
-adr = "chrysopoet/seal/signed-chains"
-state = "answered"
-answered = 2026-12-14
-answer_in = "chrysopoet/seal/signed-chains"
-text = '''
+text = """
 **Whether a command to check a record is worth adding.** The owner decides when someone needs it. (From ADR signed-chains.)
-'''
+"""
+answer = "Library-only without a separate CLI; callers embed verification in their own tools (chrysopoet/seal/signed-chains, 2026-12-14)."

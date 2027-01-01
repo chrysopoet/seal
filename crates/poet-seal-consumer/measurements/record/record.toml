@@ -1,4 +1,4 @@
-# From the product root, run ledgerbook spec check on this file before spec run.
+# From the product root, run poet-eval spec check on this file before spec run.
 spec = 1
 measurement = "touchmark-consumer-memory"
 setup = ["cargo", "build", "--release", "-p", "poet-seal-consumer", "--example", "record"]
