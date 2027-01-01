@@ -86,6 +86,11 @@ check = "test crates/poet-seal-aws-lc/tests/composite.rs::legacy_algorithm_is_re
 id = "c17"
 text = "Reports cover both comparison formats at 1,000 and 100,000 events with elapsed time, stored size and equivalent verification outcomes."
 check = "test crates/poet-seal-aws-lc/tests/comparison.rs::the_report_covers_both_sizes_and_all_formats"
+
+[[claim]]
+id = "c18"
+text = "Hardware-accelerated aws-lc-rs SHA-512, AES-256-GCM, Ed25519, and RFC 10073 ML-DSA-65+Ed25519 paths match pure-scalar references and standard FIPS/NIST/RFC test vectors bit-for-bit across 1,000-event chains."
+check = "test crates/poet-seal-aws-lc/tests/hw_crypto_parity.rs::hardware_crypto_matches_scalar_and_standard_vectors_bit_for_bit"
 +++
 # Hash-Chained Hybrid Post-Quantum Signed Records
 
@@ -117,7 +122,7 @@ check = "test crates/poet-seal-aws-lc/tests/comparison.rs::the_report_covers_bot
 
 ## Verification
 
-- Cryptographic contracts, RFC 8032 / FIPS 180-4 / RFC 10073 Appendix E vectors, legacy-identifier rejection, and format-comparison reports (`DSSE` and `decern-ledger` at 1,000 and 100,000 events; see [chain-cost.md](../results/chain-cost.md)) are tested in `crates/poet-seal-aws-lc/tests/`.
+- Cryptographic contracts, RFC 8032 / FIPS 180-4 / RFC 10073 Appendix E / NIST SP 800-38D vectors, hardware-vs-scalar parity (`hw_crypto_parity.rs`), legacy-identifier rejection, and format-comparison reports (`DSSE` and `decern-ledger` at 1,000 and 100,000 events; see [chain-cost.md](../results/chain-cost.md)) are tested in `crates/poet-seal-aws-lc/tests/`.
 - Deterministic property and fuzz tests covering 2,000+ generated documents, chains, and mutated records run in `crates/poet-seal/tests/`.
 - Consumer workflows and crate-dependency boundaries are verified in `crates/poet-seal-consumer/tests/`.
 - End-to-end 100,000-event latency (`<= 250 ms` check, `<= 1,000 ms` append+seal) and size (`<= 250` bytes/event) bounds are tracked in claim `c14`.
