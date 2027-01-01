@@ -1,5 +1,5 @@
-# The cost of a chain on the real parts, recorded with ledgerbook. Run from the product root:
-#   ledgerbook spec run crates/poet-seal-aws-lc/measurements/chain-cost/chain_cost.toml
+# The cost of a chain on the real parts, recorded with poet-eval. Run from the product root:
+#   poet-eval spec run crates/poet-seal-aws-lc/measurements/chain-cost/chain_cost.toml
 spec = 1
 measurement = "touchmark-chain-cost"
 setup = ["cargo", "build", "--release", "-p", "poet-seal-aws-lc", "--example", "chain_cost"]

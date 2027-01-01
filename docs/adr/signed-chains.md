@@ -70,7 +70,7 @@ check = "test crates/poet-seal-consumer/tests/chain.rs::a_changed_event_is_refus
 [[claim]]
 id = "c14"
 text = "On the developer's Mac a record of 100,000 small events is checked in a median of at most 250 ms, appended and sealed in at most 1,000 ms, and takes at most 250 bytes an event"
-check = "command cargo run -q --manifest-path ../../ledgerbook/src/Cargo.toml --bin ledgerbook -- summary --db \"$HOME/.chrysopoet/workspaces/chrysopoet/ledgerbook/ledgerbook.db\" --measurement touchmark-chain-cost --group events-100000 --require-passed --require-median-at-most check_ms=250 && cargo run -q --manifest-path ../../ledgerbook/src/Cargo.toml --bin ledgerbook -- summary --db \"$HOME/.chrysopoet/workspaces/chrysopoet/ledgerbook/ledgerbook.db\" --measurement touchmark-chain-cost --group events-100000 --require-median-at-most append_seal_ms=1000 && cargo run -q --manifest-path ../../ledgerbook/src/Cargo.toml --bin ledgerbook -- summary --db \"$HOME/.chrysopoet/workspaces/chrysopoet/ledgerbook/ledgerbook.db\" --measurement touchmark-chain-cost --group events-100000 --require-median-at-most bytes_per_event=250"
+check = "command cargo run -q --manifest-path ../../eval/src/Cargo.toml --bin poet-eval -- summary --db \"$HOME/.chrysopoet/workspaces/chrysopoet/poet-eval/poet-eval.db\" --measurement touchmark-chain-cost --group events-100000 --require-completed --require-median-at-most check_ms=250 --require-median-at-most append_seal_ms=1000 --require-median-at-most bytes_per_event=250bytes"
 
 [[claim]]
 id = "c15"

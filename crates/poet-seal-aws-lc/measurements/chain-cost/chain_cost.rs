@@ -1,4 +1,4 @@
-//! Ledgerbook worker for one event count and format.
+//! poet-eval worker for one event count and format.
 use std::fs;
 use std::time::Instant;
 
