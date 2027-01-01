@@ -2,15 +2,6 @@ namespace = "chrysopoet/seal"
 
 # ---- next
 
-[[item]]
-id = "chrysopoet/seal/hw-crypto-simd-verification"
-horizon = "next"
-title = "Verify hardware crypto and SIMD acceleration parity versus scalar fallbacks in seal"
-depends_on = ["materith/cpu/autovec-vs-simd-parity"]
-category = "experiment"
-design = "Grounded on materith/cpu/autovec-vs-simd-parity, measure poet-seal hybrid post-quantum/classical hashing and AEAD paths on Apple Silicon ARMv9 (AES/SHA2/SHA3/NEON) against pure-scalar controls with bit-exact test-vector parity and pinned disassembly confirmation that hardware crypto instructions actually emit. Controls: scalar reference, default release build, and cross-arch Linux container parity. Output: archived poet-eval batch and v2 finding in docs/model.toml."
-acceptance = "All cryptographic test vectors match bit-for-bit across scalar and accelerated paths, disassembly confirms active ISA utilization without introducing timing-leak regressions, and a verified v2 finding passes cr8work model check and cr8work graph check."
-
 # ---- later
 
 # ---- inbox
