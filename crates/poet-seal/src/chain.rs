@@ -14,7 +14,7 @@ use crate::{canonical, hex, sign, verify, Error, Signer, Verifier};
 
 /// The form of a record, which names its layout and its digest. A record of another form is
 /// refused.
-pub const FORM: &str = "touchmark-chain-1";
+pub const FORM: &str = "poet-seal-chain-1";
 
 /// The length of a link, in bytes: a SHA-512 digest.
 pub const DIGEST_BYTES: usize = 64;
@@ -67,7 +67,7 @@ impl<D: Digest> Chain<D> {
     /// The record of the chain, sealed by `signer` under `domain`:
     ///
     /// ```text
-    /// {"form": "touchmark-chain-1",
+    /// {"form": "poet-seal-chain-1",
     ///  "events": [{"event": EVENT, "link": HEX}, ...],
     ///  "count": N, "head": HEX,
     ///  "seal": {"algorithm": "id-MLDSA65-Ed25519-SHA512", "public_key": HEX, "value": HEX}}
@@ -75,7 +75,7 @@ impl<D: Digest> Chain<D> {
     ///
     /// `head` is the last event's link, or 64 zero bytes when there is none. The seal is [`sign`]'s
     /// signature of `{"count": N, "head": HEX}` under `domain` followed by the line
-    /// `touchmark-chain-1`, so a seal is never valid as a signature of a document, nor the other
+    /// `poet-seal-chain-1`, so a seal is never valid as a signature of a document, nor the other
     /// way round. The chain is left as it is, so more events can be appended and sealed again.
     pub fn seal(&self, signer: &dyn Signer, domain: &[u8]) -> Result<Json, Error> {
         let head = hex::encode(&self.head());

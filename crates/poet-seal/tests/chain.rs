@@ -24,7 +24,7 @@ fn the_fakes_keep_the_digest_and_chain_contracts() {
 
 #[test]
 fn the_form_and_the_digest_length_are_pinned() {
-    assert_eq!(FORM, "touchmark-chain-1");
+    assert_eq!(FORM, "poet-seal-chain-1");
     assert_eq!(DIGEST_BYTES, 64);
 }
 
@@ -122,7 +122,7 @@ fn a_missing_or_misshapen_part_is_named() {
         );
     }
     let cases = [
-        ("form", json!("touchmark-chain-2"), "form"),
+        ("form", json!("poet-seal-chain-2"), "form"),
         ("count", json!(-1), "count"),
         ("count", json!("2"), "count"),
         ("head", json!("00"), "head"),
@@ -286,7 +286,7 @@ fn the_errors_say_what_failed() {
     );
     assert_eq!(
         ChainError::Malformed { field: "form" }.to_string(),
-        "the record is not of the form touchmark-chain-1"
+        "the record is not of the form poet-seal-chain-1"
     );
     assert_eq!(
         ChainError::Seal(Error::Invalid(Invalid::MlDsa65)).to_string(),

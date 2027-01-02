@@ -1,6 +1,6 @@
 # From the product root, run poet-eval spec check on this file before spec run.
 spec = 1
-measurement = "touchmark-consumer-memory"
+measurement = "poet-seal-consumer-memory"
 setup = ["cargo", "build", "--release", "-p", "poet-seal-consumer", "--example", "record"]
 command = ["target/release/examples/record", "memory", "{events}", "{bytes}"]
 group = "{events}-events-{bytes}-bytes"
