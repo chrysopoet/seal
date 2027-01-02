@@ -35,7 +35,7 @@ The [poet-eval spec](measurements/record/record.toml) keeps the chain, sealed do
 | 10,000 | 32 | 41.281 | 41.188–41.297 |
 | 10,000 | 1,024 | 69.797 | 69.750–69.812 |
 
-For the largest fixture, allow more than 70 MiB per concurrent consumer plus room for the rest of the application. A serialized buffer or larger nested objects can raise the peak. Before choosing limits for another workload, run `poet-eval spec check crates/poet-seal-consumer/measurements/record/record.toml`, then `poet-eval spec run` with that path. Use the returned batch ID with `poet-eval summary --measurement touchmark-consumer-memory --observation peak_memory --batch ID`.
+For the largest fixture, allow more than 70 MiB per concurrent consumer plus room for the rest of the application. A serialized buffer or larger nested objects can raise the peak. Before choosing limits for another workload, run `poet-eval spec check crates/poet-seal-consumer/measurements/record/record.toml`, then `poet-eval spec run` with that path. Use the returned batch ID with `poet-eval summary --measurement poet-seal-consumer-memory --observation peak_memory --batch ID`.
 
 ## What the tests do
 

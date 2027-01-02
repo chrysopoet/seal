@@ -151,7 +151,7 @@ fn main() -> Result<()> {
         .parse::<std::num::NonZeroUsize>()?
         .get();
     let cost = match args.next().as_deref() {
-        None | Some("poet-seal") | Some("touchmark") => memory(events, false)?,
+        None | Some("poet-seal") => memory(events, false)?,
         Some("dsse") => memory(events, true)?,
         Some("decern") => decern(events)?,
         _ => return Err("unknown format".into()),

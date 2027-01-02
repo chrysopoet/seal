@@ -21,7 +21,7 @@ Depends on `serde_json` alone: no cryptography and no native code. It must not d
 | `Chain::new(digest)` | An empty chain. `append(Json)` gives the event's index, `len()`, `is_empty()` |
 | `Chain::seal(&dyn Signer, domain)` | The record (below). The chain stays as it is, so it can go on and be sealed again |
 | `check(&crypto, domain, &record)` | `Checked { public_key, events }`, where `crypto` is a `Verifier` and a `Digest` |
-| `FORM`, `DIGEST_BYTES` | `touchmark-chain-1`, and 64 |
+| `FORM`, `DIGEST_BYTES` | `poet-seal-chain-1`, and 64 |
 | `ChainError` | `Malformed { field }`, `Seal(Error)`, `Broken { index }`, `Head` |
 | `Error` | `NotCanonical { number }`, `Malformed { field }`, `Invalid(Invalid)`, `Signing(Part)` |
 | `Invalid` | `Algorithm`, `PublicKeyLength`, `SignatureLength`, `Ed25519`, `MlDsa65` |
@@ -37,13 +37,13 @@ binary public key. This checks only the signature. Use `check` for the chain.
 ## The record
 
 ```text
-{"form": "touchmark-chain-1",
+{"form": "poet-seal-chain-1",
  "events": [{"event": EVENT, "link": HEX}, ...],
  "count": N, "head": HEX,
  "seal": {"algorithm": "id-MLDSA65-Ed25519-SHA512", "public_key": HEX, "value": HEX}}
 ```
 
-An event's link is the SHA-512 digest of the link before it (64 zero bytes for the first), then the event's canonical bytes. `head` is the last link. The seal is `sign`'s signature of `{"count": N, "head": HEX}` under the caller's domain followed by the line `touchmark-chain-1`, so a seal is never valid as a document's signature.
+An event's link is the SHA-512 digest of the link before it (64 zero bytes for the first), then the event's canonical bytes. `head` is the last link. The seal is `sign`'s signature of `{"count": N, "head": HEX}` under the caller's domain followed by the line `poet-seal-chain-1`, so a seal is never valid as a document's signature.
 
 `check` reads, in order: the record's parts (`Malformed`, naming `form`, `count`, `head`, `events`, `seal`, or `record` for a part of another name), the seal (`Seal`, with `verify`'s error), each link from the first (`Broken` at the first event that differs, also when an entry is not `{"event", "link"}`), the number of events (`Broken` at the first missing or added one), and the last link against `head` (`Head`: the links were written again after a change).
 

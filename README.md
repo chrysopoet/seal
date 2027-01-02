@@ -37,8 +37,8 @@ Add `poet-seal` to your program's `Cargo.toml` using a pinned Git tag:
 
 ```toml
 [dependencies]
-poet-seal = { git = "https://github.com/chrysopoet/seal", tag = "v0.2.0" }
-poet-seal-aws-lc = { git = "https://github.com/chrysopoet/seal", tag = "v0.2.0" }
+poet-seal = { git = "https://github.com/chrysopoet/seal", tag = "v0.3.0" }
+poet-seal-aws-lc = { git = "https://github.com/chrysopoet/seal", tag = "v0.3.0" }
 serde_json = "1"
 ```
 
@@ -87,7 +87,7 @@ changed record refused: the chain is broken at event 1
 Run `cargo run -p poet-seal-consumer --example record` to save a disposable record and verify it in a second process. The [consumer guide](crates/poet-seal-consumer/README.md) covers accepted events, safe diagnostics and memory use.
 
 - **History fuzzing:** the [history checks](.github/workflows/history-fuzz.yml) run deterministic generated cases on changes, with weekly coverage-guided runs via `cargo +nightly fuzz run --fuzz-dir tools/fuzz history tools/fuzz/tests/history -- -max_total_time=120 -timeout=5 -max_len=16384`.
-- **Benchmarks:** [pre-migration history costs](docs/results/chain-cost.md) comparing `poet-seal` (formerly Touchmark), DSSE and decern-ledger.
+- **Benchmarks:** [pre-migration history costs](docs/results/chain-cost.md) comparing `poet-seal`, DSSE and decern-ledger.
 - **The API:** `cargo doc --workspace --no-deps --open` in the clone builds the reference from the code.
 - **Decisions:** the design is in [`docs/adr/`](docs/adr/), starting with [signed-chains](docs/adr/signed-chains.md).
 - **Crates:** each crate in [`crates/`](crates/) has its own README, starting with [`poet-seal`](crates/poet-seal/README.md).

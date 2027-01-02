@@ -38,7 +38,7 @@ fn openssl_verifies_both_parts_of_a_seal() {
     let link = hash(&[&[0; 64][..], br#"{"event":1}"#].concat());
     let head: String = link.iter().map(|b| format!("{b:02x}")).collect();
     assert_eq!(record["head"], head);
-    let message = format!("independent-1\ntouchmark-chain-1\n{{\"count\":1,\"head\":\"{head}\"}}");
+    let message = format!("independent-1\npoet-seal-chain-1\n{{\"count\":1,\"head\":\"{head}\"}}");
     let label = "COMPSIG-MLDSA65-Ed25519-SHA512";
     let representative = [
         b"CompositeAlgorithmSignatures2025".as_slice(),

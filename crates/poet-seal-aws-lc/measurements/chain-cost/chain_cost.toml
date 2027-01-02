@@ -1,7 +1,7 @@
 # The cost of a chain on the real parts, recorded with poet-eval. Run from the product root:
 #   poet-eval spec run crates/poet-seal-aws-lc/measurements/chain-cost/chain_cost.toml
 spec = 1
-measurement = "touchmark-chain-cost"
+measurement = "poet-seal-chain-cost"
 setup = ["cargo", "build", "--release", "-p", "poet-seal-aws-lc", "--example", "chain_cost"]
 command = ["target/release/examples/chain_cost", "{events}", "{format}"]
 group = "{format}-{events}"
@@ -14,7 +14,7 @@ timeout = "2m"
 item = "chrysopoet/seal/comparison"
 
 [grid]
-format = ["touchmark", "dsse", "decern"]
+format = ["poet-seal", "dsse", "decern"]
 events = [1000, 100000]
 
 [[observe]]
